@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+    <meta name="description" content="منصة SKISince للتجارب العلمية التفاعلية">
+
+    <meta name="keywords" content="تجارب علمية, علوم, تعليم">
+
+    <meta name="author" content="SKISince">
+
+    <title>SKISince | التجارب العلمية</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="container">
+
+            <a href="index.html" class="logo">
+
+                <img src="images/logo-icon.png" alt="SKISince Logo">
+
+                <span>SKISince</span>
+
+            </a>
+
+            <ul class="nav-menu">
+
+                <li><a href="index.html" class="active">الرئيسية</a></li>
+
+                <li><a href="experiments.html">التجارب</a></li>
+
+                <li><a href="about.html">عن المشروع</a></li>
+
+                <li><a href="contact.html">تواصل معنا</a></li>
+
+            </ul>
+
+            <button class="menu-button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main>
+    <!-- ========================================= -->
+<!-- Hero Section -->
+<!-- ========================================= -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-text">
+
+            <span class="hero-badge">
+
+                منصة علمية تفاعلية
+
+            </span>
+
+            <h1>
+
+                تعلّم العلوم بطريقة تفاعلية
+
+            </h1>
+
+            <p>
+
+                مرحبًا بك في منصة SKISince، حيث يمكنك استكشاف التجارب العلمية التفاعلية مباشرة من متصفحك بطريقة حديثة وسهلة.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="experiments.html" class="btn primary-btn">
+
+                    استعرض التجارب
+
+                </a>
+
+                <a href="about.html" class="btn secondary-btn">
+
+                    اعرف المزيد
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="images/illustration.png" alt="SKISince - منصة التجارب العلمية التفاعلية">
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ========================================= -->
+<!-- About Section -->
+<!-- ========================================= -->
+<section class="about-home">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="section-subtitle">
+
+                عن المنصة
+
+            </span>
+
+            <h2>
+
+                منصة تعليمية للتجارب العلمية التفاعلية
+
+            </h2>
+
+            <p>
+
+                صُممت منصة SKISince لتوفير بيئة تعليمية حديثة تساعد الطلاب على فهم المفاهيم العلمية من خلال تجارب تفاعلية تعمل مباشرة داخل المتصفح.
+
+            </p>
+
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-card">
+
+                <h3>
+
+                    تعلم بطريقة تفاعلية
+
+                </h3>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>
+
+                    تصميم حديث
+
+                </h3>
+
+            </div>
+
+            <div class="about-card">
+
+                <h3>
+
+                    تطوير مستمر
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- ========================================= -->
+<!-- Call To Action -->
+<!-- ========================================= -->
+
+<section class="call-to-action">
+
+    <div class="container">
+
+        <h2>
+
+            ابدأ استكشاف التجارب العلمية الآن
+
+        </h2>
+
+        <p>
+
+            انتقل إلى صفحة التجارب واختر التجربة التي ترغب في تنفيذها.
+
+        </p>
+
+        <a href="experiments.html" class="btn primary-btn">
+
+            عرض جميع التجارب
+
+        </a>
+
+    </div>
+
+</section>
+<section class="latest-experiments">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>أحدث التجارب</h2>
+
+            <p>سيتم إضافة التجارب العلمية هنا تباعًا.</p>
+
+        </div>
+
+        <div class="experiments-grid" id="latestExperimentsContainer">
+            <!-- تُضاف بطاقات التجارب هنا تلقائيًا من js/experiments-data.js -->
+        </div>
+
+    </div>
+
+</section>
+<section class="statistics">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>إحصائيات المنصة</h2>
+
+            <p>
+
+                ستتغير هذه الأرقام مع تطور المنصة.
+
+            </p>
+
+        </div>
+
+        <div class="statistics-grid">
+
+            <div class="stat-box">
+
+                <h2 class="counter" data-target="30">0</h2>
+
+                <p>تجربة علمية</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h2 class="counter" data-target="12">0</h2>
+
+                <p>مجال علمي</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h2 class="counter" data-target="100">0</h2>
+
+                <p>نشاط تفاعلي</p>
+
+            </div>
+
+            <div class="stat-box">
+
+                <h2 class="counter" data-target="24">0</h2>
+
+                <p>تحديثات مستقبلية</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="faq">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>الأسئلة الشائعة</h2>
+
+            <p>
+
+                إجابات عن أكثر الأسئلة المتعلقة بالمنصة.
+
+            </p>
+
+        </div>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    هل يمكن تشغيل التجارب من الهاتف؟
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+
+                        نعم، جميع التجارب مصممة لتعمل على الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    هل أحتاج إلى تثبيت برامج إضافية؟
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+
+                        لا، تعمل التجارب مباشرة داخل المتصفح.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="faq-item">
+
+                <button class="faq-question">
+
+                    هل ستتم إضافة تجارب جديدة؟
+
+                    <span>+</span>
+
+                </button>
+
+                <div class="faq-answer">
+
+                    <p>
+
+                        نعم، سيتم إضافة المزيد من التجارب بشكل مستمر.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="how-it-works">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <h2>كيف تستخدم المنصة؟</h2>
+
+            <p>
+
+                اتبع هذه الخطوات للاستفادة من التجارب العلمية.
+
+            </p>
+
+        </div>
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+
+                <div class="step-number">
+
+                    1
+
+                </div>
+
+                <h3>
+
+                    اختر التجربة
+
+                </h3>
+
+                <p>
+
+                    انتقل إلى صفحة التجارب واختر التجربة التي تريد تنفيذها.
+
+                </p>
+
+            </div>
+
+            <div class="step-card">
+
+                <div class="step-number">
+
+                    2
+
+                </div>
+
+                <h3>
+
+                    شغّل التجربة
+
+                </h3>
+
+                <p>
+
+                    افتح التجربة وستعمل مباشرة داخل المتصفح.
+
+                </p>
+
+            </div>
+
+            <div class="step-card">
+
+                <div class="step-number">
+
+                    3
+
+                </div>
+
+                <h3>
+
+                    استكشف النتائج
+
+                </h3>
+
+                <p>
+
+                    غيّر القيم ولاحظ تأثيرها لفهم المفهوم العلمي.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ========================================= -->
+<!-- Footer -->
+<!-- ========================================= -->
+
+<footer>
+
+    <div class="container footer-container">
+
+        <div class="footer-logo">
+
+            <img src="images/logo-icon.png" alt="Logo">
+
+            <h2>
+
+                SKISince
+
+            </h2>
+
+            <p>
+
+                منصة عربية للتجارب العلمية التفاعلية.
+
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h3>
+
+                روابط الموقع
+
+            </h3>
+
+            <ul>
+
+                <li><a href="index.html">الرئيسية</a></li>
+
+                <li><a href="experiments.html">التجارب</a></li>
+
+                <li><a href="about.html">عن المشروع</a></li>
+
+                <li><a href="contact.html">تواصل معنا</a></li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<button id="scrollTopBtn" title="العودة إلى الأعلى" aria-label="العودة إلى الأعلى">↑</button>
+<script src="js/experiments-data.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+
+</html>
+

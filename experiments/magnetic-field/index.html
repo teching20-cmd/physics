@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استكشاف المجال المغناطيسي</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+*{font-family:'Noto Kufi Arabic',sans-serif}
+html,body{height:100%;margin:0}
+.app-wrapper{height:100%;overflow-y:auto;overflow-x:hidden}
+.nav-btn{transition:all .3s}
+.nav-btn.active{background:#0e7490;color:white;transform:scale(1.05)}
+.fade-in{animation:fadeIn .5s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.concept-card{transition:transform .3s,box-shadow .3s}
+.concept-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.1)}
+input[type=range]{direction:ltr}
+canvas{display:block}
+.magnet-bar{border-radius:8px;cursor:grab;user-select:none}
+.magnet-bar:active{cursor:grabbing}
+</style>
+  <script>
+tailwind.config={theme:{extend:{colors:{
+teal:{50:'#f0fdfa',100:'#ccfbf1',200:'#99f6e4',300:'#5eead4',400:'#2dd4bf',500:'#14b8a6',600:'#0d9488',700:'#0f766e',800:'#115e59',900:'#134e4a'},
+cyan:{50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63'}
+}}}}
+</script>
+ </head>
+ <body data-template-id="__page-root" class="h-full bg-gradient-to-b from-cyan-50 to-white text-gray-800">
+  <div class="app-wrapper w-full" id="app">
+   <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-cyan-100 px-4 py-3 shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
+     <h1 data-template-id="site-title" class="canva-text text-lg font-bold text-cyan-700">استكشاف المجال المغناطيسي</h1>
+     <div class="flex flex-wrap gap-1 text-xs"><button onclick="showSection('intro')" class="nav-btn active px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="intro">المقدمة</button> <button onclick="showSection('concepts')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="concepts">المفاهيم</button> <button onclick="showSection('lab')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="lab">المختبر</button> <button onclick="showSection('filings')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="filings">البرادة</button> <button onclick="showSection('compass')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="compass">البوصلة</button> <button onclick="showSection('poles')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="poles">الأقطاب</button> <button onclick="showSection('shapes')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="shapes">الأشكال</button> <button onclick="showSection('properties')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="properties">الخصائص</button> <button onclick="showSection('apps')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="apps">التطبيقات</button> <button onclick="showSection('quiz')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="quiz">الاختبار</button> <button onclick="showSection('summary')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="summary">الملخص</button>
+     </div>
+    </div>
+   </nav>
+   <main class="max-w-6xl mx-auto px-4 py-6"><!-- INTRO -->
+    <section id="sec-intro" class="fade-in">
+     <div class="text-center mb-8">
+      <h2 data-template-id="intro-title" class="canva-text text-3xl font-extrabold text-cyan-800 mb-4">استكشاف المجال المغناطيسي</h2>
+      <p data-template-id="intro-desc" class="canva-text text-lg text-gray-600 max-w-2xl mx-auto mb-6">تجربة تفاعلية لاستكشاف المجال المغناطيسي وخطوطه وأقطابه من خلال محاكاة حية ومختبرات افتراضية.</p>
+      <div data-template-id="intro-question-box" class="canva-card bg-gradient-to-r from-teal-50 to-cyan-50 border border-teal-200 rounded-xl p-6 max-w-xl mx-auto mb-8">
+       <p data-template-id="intro-question" class="canva-text text-xl font-bold text-teal-700">هل تعلم أن المجال المغناطيسي غير مرئي، لكن يمكن رؤية أثره من خلال برادة الحديد أو إبرة البوصلة؟</p>
+      </div>
+     </div>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100">
+      <canvas id="intro-canvas" width="800" height="400" class="w-full rounded-lg"></canvas>
+      <p data-template-id="intro-hint" class="canva-text text-center text-sm text-gray-500 mt-2">شاهد كيف تصطف برادة الحديد تدريجياً وفق خطوط المجال حول المغناطيس</p>
+     </div>
+    </section><!-- CONCEPTS -->
+    <section id="sec-concepts" class="fade-in hidden">
+     <h2 data-template-id="concepts-title" class="canva-text text-2xl font-bold text-cyan-800 mb-2 text-center">المفاهيم الأساسية</h2>
+     <p data-template-id="concepts-subtitle" class="canva-text text-gray-500 text-center mb-6 text-sm">اضغط على أي بطاقة للتعرف على تعريفها ومثال عليها</p>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="concepts-grid"></div>
+     <div id="concept-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" onclick="this.classList.add('hidden')">
+      <div class="bg-white rounded-2xl p-6 max-w-md w-full border border-cyan-200 shadow-2xl" onclick="event.stopPropagation()">
+       <h3 id="modal-title" class="text-xl font-bold text-cyan-700 mb-3"></h3>
+       <p id="modal-def" class="text-gray-700 mb-3"></p>
+       <p id="modal-example" class="text-sm text-teal-600 mb-3"></p>
+       <p id="modal-note" class="text-xs text-amber-600 mb-3"></p>
+       <canvas id="modal-canvas" width="300" height="120" class="mx-auto mb-3 rounded-lg bg-cyan-50"></canvas><button onclick="document.getElementById('concept-modal').classList.add('hidden')" class="w-full py-2 bg-cyan-600 rounded-lg text-white font-bold">إغلاق</button>
+      </div>
+     </div>
+    </section><!-- LAB -->
+    <section id="sec-lab" class="fade-in hidden">
+     <h2 data-template-id="lab-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">المختبر التفاعلي</h2>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 mb-4">
+      <canvas id="lab-canvas" width="800" height="500" class="w-full rounded-lg cursor-crosshair"></canvas>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+       <label class="text-sm text-gray-600">قوة المغناطيس: <span id="lab-str-val">50</span></label><input type="range" id="lab-str" min="20" max="100" value="50" class="w-full">
+      </div>
+      <div>
+       <label class="text-sm text-gray-600">عدد خطوط المجال: <span id="lab-lines-val">16</span></label><input type="range" id="lab-lines" min="8" max="32" value="16" step="4" class="w-full">
+      </div>
+      <div>
+       <label class="text-sm text-gray-600">زاوية الدوران: <span id="lab-angle-val">0</span>°</label><input type="range" id="lab-angle" min="0" max="360" value="0" class="w-full">
+      </div>
+     </div>
+     <p data-template-id="lab-info" class="canva-text text-sm text-gray-500 text-center mt-3">غيّر قوة المغناطيس وعدد خطوط المجال وزاوية دورانه، وشاهد كيف يتغير شكل المجال المغناطيسي حوله</p>
+    </section><!-- FILINGS -->
+    <section id="sec-filings" class="fade-in hidden">
+     <h2 data-template-id="filings-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">محاكاة برادة الحديد</h2>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 mb-4">
+      <canvas id="filings-canvas" width="800" height="500" class="w-full rounded-lg"></canvas>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+       <label class="text-sm text-gray-600">عدد البرادة: <span id="fil-count-val">300</span></label><input type="range" id="fil-count" min="100" max="800" value="300" class="w-full">
+      </div>
+      <div>
+       <label class="text-sm text-gray-600">قوة المغناطيس: <span id="fil-str-val">50</span></label><input type="range" id="fil-str" min="20" max="100" value="50" class="w-full">
+      </div>
+      <div>
+       <button onclick="resetFilings()" class="w-full py-2 bg-cyan-600 text-white rounded-lg font-bold mt-4">نثر البرادة</button>
+      </div>
+     </div>
+     <p data-template-id="filings-info" class="canva-text text-sm text-gray-500 text-center mt-3">اضغط زر نثر البرادة لمشاهدة كيف تصطف حبيبات الحديد تلقائياً وفق خطوط المجال المغناطيسي</p>
+    </section><!-- COMPASS -->
+    <section id="sec-compass" class="fade-in hidden">
+     <h2 data-template-id="compass-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">البوصلة والمجال المغناطيسي</h2>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 mb-4">
+      <canvas id="compass-canvas" width="800" height="500" class="w-full rounded-lg cursor-pointer"></canvas>
+     </div>
+     <p data-template-id="compass-info" class="canva-text text-sm text-gray-500 text-center mt-3">حرّك البوصلة حول المغناطيس وشاهد كيف تدور إبرتها لتشير دائماً في اتجاه خطوط المجال</p>
+    </section><!-- POLES -->
+    <section id="sec-poles" class="fade-in hidden">
+     <h2 data-template-id="poles-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">التجاذب والتنافر بين الأقطاب</h2>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 mb-4">
+      <canvas id="poles-canvas" width="800" height="500" class="w-full rounded-lg"></canvas>
+     </div>
+     <div class="flex flex-wrap gap-3 justify-center mb-4"><button onclick="setPoles('NN')" class="px-4 py-2 bg-red-500 text-white rounded-lg font-bold">ش - ش (تنافر)</button> <button onclick="setPoles('SS')" class="px-4 py-2 bg-blue-500 text-white rounded-lg font-bold">ج - ج (تنافر)</button> <button onclick="setPoles('NS')" class="px-4 py-2 bg-green-500 text-white rounded-lg font-bold">ش - ج (تجاذب)</button>
+     </div>
+     <p id="poles-desc" class="text-center text-gray-600 font-semibold"></p>
+    </section><!-- SHAPES -->
+    <section id="sec-shapes" class="fade-in hidden">
+     <h2 data-template-id="shapes-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">أشكال المغناطيس المختلفة</h2>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 mb-4">
+      <canvas id="shapes-canvas" width="800" height="500" class="w-full rounded-lg"></canvas>
+     </div>
+     <div class="flex flex-wrap gap-3 justify-center"><button onclick="setShape('bar')" class="px-4 py-2 bg-cyan-600 text-white rounded-lg font-bold">قضيب</button> <button onclick="setShape('horseshoe')" class="px-4 py-2 bg-teal-600 text-white rounded-lg font-bold">حدوة حصان</button> <button onclick="setShape('ring')" class="px-4 py-2 bg-indigo-600 text-white rounded-lg font-bold">حلقي</button>
+     </div>
+    </section><!-- PROPERTIES -->
+    <section id="sec-properties" class="fade-in hidden">
+     <h2 data-template-id="properties-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">خصائص المجال المغناطيسي</h2>
+     <div class="max-w-3xl mx-auto space-y-4">
+      <div data-template-id="prop-card-1" class="canva-card bg-white rounded-xl p-5 shadow-md border border-cyan-100">
+       <h3 data-template-id="prop-h1" class="canva-text font-bold text-teal-700 mb-2">اتجاه خطوط المجال</h3>
+       <p data-template-id="prop-p1" class="canva-text text-gray-600">تخرج خطوط المجال المغناطيسي من القطب الشمالي وتدخل إلى القطب الجنوبي خارج المغناطيس، بينما تسير من الجنوبي إلى الشمالي داخله.</p>
+      </div>
+      <div data-template-id="prop-card-2" class="canva-card bg-white rounded-xl p-5 shadow-md border border-cyan-100">
+       <h3 data-template-id="prop-h2" class="canva-text font-bold text-teal-700 mb-2">عدم تقاطع الخطوط</h3>
+       <p data-template-id="prop-p2" class="canva-text text-gray-600">لا تتقاطع خطوط المجال المغناطيسي أبداً، لأن كل نقطة في الفراغ لها اتجاه واحد فقط للمجال المغناطيسي.</p>
+      </div>
+      <div data-template-id="prop-card-3" class="canva-card bg-white rounded-xl p-5 shadow-md border border-cyan-100">
+       <h3 data-template-id="prop-h3" class="canva-text font-bold text-teal-700 mb-2">كثافة الخطوط وشدة المجال</h3>
+       <p data-template-id="prop-p3" class="canva-text text-gray-600">كلما تقاربت خطوط المجال زادت شدة المجال المغناطيسي، وتكون الخطوط أكثر تقارباً بالقرب من الأقطاب.</p>
+      </div>
+      <div data-template-id="prop-card-4" class="canva-card bg-white rounded-xl p-5 shadow-md border border-cyan-100">
+       <h3 data-template-id="prop-h4" class="canva-text font-bold text-teal-700 mb-2">الأقطاب المتشابهة والمختلفة</h3>
+       <p data-template-id="prop-p4" class="canva-text text-gray-600">الأقطاب المتشابهة (شمالي مع شمالي أو جنوبي مع جنوبي) تتنافر، بينما الأقطاب المختلفة (شمالي مع جنوبي) تتجاذب.</p>
+      </div>
+      <div data-template-id="prop-card-5" class="canva-card bg-white rounded-xl p-5 shadow-md border border-cyan-100">
+       <h3 data-template-id="prop-h5" class="canva-text font-bold text-teal-700 mb-2">شدة المجال وتناقصها</h3>
+       <p data-template-id="prop-p5" class="canva-text text-gray-600">تقل شدة المجال المغناطيسي كلما ابتعدنا عن المغناطيس، وتكون أقوى ما يمكن عند سطح الأقطاب مباشرة.</p>
+      </div>
+     </div>
+    </section><!-- APPS -->
+    <section id="sec-apps" class="fade-in hidden">
+     <h2 data-template-id="apps-title" class="canva-text text-2xl font-bold text-cyan-800 mb-6 text-center">تطبيقات المجال المغناطيسي في حياتنا</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="apps-grid"></div>
+    </section><!-- QUIZ -->
+    <section id="sec-quiz" class="fade-in hidden">
+     <h2 data-template-id="quiz-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">اختبر معلوماتك</h2>
+     <div class="max-w-2xl mx-auto">
+      <div class="flex justify-between items-center mb-4"><span class="text-sm text-gray-500">السؤال <span id="q-num">1</span>/10</span> <span class="text-sm text-teal-600 font-bold">النتيجة: <span id="q-score">0</span>/10</span>
+      </div>
+      <div id="quiz-container" class="bg-white rounded-xl p-6 shadow-md border border-cyan-100"></div><button id="quiz-next" onclick="nextQuestion()" class="hidden w-full mt-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-lg text-white font-bold transition">السؤال التالي</button>
+      <div id="quiz-final" class="hidden mt-4 text-center p-6 bg-gradient-to-br from-cyan-50 to-teal-50 rounded-xl border border-cyan-200"></div>
+     </div>
+    </section><!-- SUMMARY -->
+    <section id="sec-summary" class="fade-in hidden">
+     <h2 data-template-id="summary-title" class="canva-text text-2xl font-bold text-cyan-800 mb-6 text-center">ملخص التجربة</h2>
+     <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 shadow-md border border-cyan-100">
+      <div class="text-center mb-6">
+       <div data-template-id="summary-root" class="canva-tag inline-block bg-cyan-600 text-white rounded-full px-6 py-3 font-bold text-lg">المجال المغناطيسي: خطوط تخرج من الشمالي وتدخل الجنوبي</div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+       <div class="bg-cyan-50 rounded-lg p-4 text-center border border-cyan-200">
+        <p class="font-bold text-cyan-700 mb-1">المجال المغناطيسي</p>
+        <p class="text-sm text-gray-600">منطقة تحيط بالمغناطيس يظهر فيها تأثيره</p>
+       </div>
+       <div class="bg-teal-50 rounded-lg p-4 text-center border border-teal-200">
+        <p class="font-bold text-teal-700 mb-1">خطوط المجال</p>
+        <p class="text-sm text-gray-600">خطوط وهمية تمثل اتجاه وشدة المجال</p>
+       </div>
+       <div class="bg-red-50 rounded-lg p-4 text-center border border-red-200">
+        <p class="font-bold text-red-700 mb-1">القطب الشمالي</p>
+        <p class="text-sm text-gray-600">تخرج منه خطوط المجال</p>
+       </div>
+       <div class="bg-blue-50 rounded-lg p-4 text-center border border-blue-200">
+        <p class="font-bold text-blue-700 mb-1">القطب الجنوبي</p>
+        <p class="text-sm text-gray-600">تدخل إليه خطوط المجال</p>
+       </div>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+       <p class="font-bold text-amber-700 mb-2 text-center">النقاط الرئيسية</p>
+       <ul class="text-sm text-gray-700 space-y-2 list-disc pr-5">
+        <li>خطوط المجال تخرج من الشمالي وتدخل الجنوبي</li>
+        <li>لا تتقاطع خطوط المجال أبداً</li>
+        <li>كثافة الخطوط تدل على شدة المجال</li>
+        <li>البوصلة تشير دائماً لاتجاه المجال</li>
+        <li>الأقطاب المتشابهة تتنافر والمختلفة تتجاذب</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- MEASUREMENTS PANEL -->
+    <div id="measurements-panel" class="hidden fixed bottom-4 left-4 bg-white/95 backdrop-blur rounded-xl p-4 shadow-lg border border-cyan-200 z-40 text-sm w-64">
+     <h4 class="font-bold text-cyan-700 mb-2">📊 القياسات المباشرة</h4>
+     <div class="space-y-1 text-gray-600">
+      <p>نوع المغناطيس: <span id="meas-type" class="font-bold text-gray-800">قضيب</span></p>
+      <p>شدة المجال: <span id="meas-strength" class="font-bold text-gray-800">—</span></p>
+      <p>المسافة: <span id="meas-dist" class="font-bold text-gray-800">—</span></p>
+      <p>اتجاه المجال: <span id="meas-dir" class="font-bold text-gray-800">—</span>°</p>
+      <p>عدد الخطوط: <span id="meas-lines" class="font-bold text-gray-800">—</span></p>
+     </div>
+    </div>
+   </main>
+  </div>
+  <script>
+// === NAVIGATION ===
+function showSection(id){
+document.querySelectorAll('[id^="sec-"]').forEach(s=>s.classList.add('hidden'));
+document.getElementById('sec-'+id).classList.remove('hidden');
+document.querySelectorAll('.nav-btn').forEach(b=>{
+b.classList.remove('active');
+if(b.dataset.nav===id)b.classList.add('active');
+});
+const mp=document.getElementById('measurements-panel');
+if(['lab','filings','compass','poles','shapes'].includes(id))mp.classList.remove('hidden');
+else mp.classList.add('hidden');
+}
+
+// === CONCEPTS ===
+const concepts=[
+{title:'المغناطيس',def:'جسم يولد مجالاً مغناطيسياً حوله ويجذب المواد الحديدية',example:'مغناطيس الثلاجة',note:'كل مغناطيس له قطبان',icon:'🧲'},
+{title:'القطب الشمالي',def:'الطرف الذي تخرج منه خطوط المجال المغناطيسي',example:'طرف المغناطيس الذي يشير نحو الشمال الجغرافي',note:'يُرمز له بالحرف N',icon:'🔴'},
+{title:'القطب الجنوبي',def:'الطرف الذي تدخل إليه خطوط المجال المغناطيسي',example:'الطرف المقابل للقطب الشمالي',note:'يُرمز له بالحرف S',icon:'🔵'},
+{title:'المجال المغناطيسي',def:'المنطقة المحيطة بالمغناطيس التي يظهر فيها تأثيره',example:'المنطقة حول المغناطيس التي تتحرك فيها برادة الحديد',note:'يمكن الكشف عنه بالبوصلة',icon:'🌀'},
+{title:'خطوط المجال',def:'خطوط وهمية تمثل اتجاه وشدة المجال المغناطيسي',example:'الخطوط المنحنية حول المغناطيس',note:'لا تتقاطع أبداً',icon:'〰️'},
+{title:'البوصلة',def:'أداة تحتوي إبرة مغناطيسية حرة الدوران تشير لاتجاه المجال',example:'بوصلة الملاحة البحرية',note:'إبرة البوصلة مغناطيس صغير',icon:'🧭'},
+{title:'التجاذب',def:'قوة تقارب بين الأقطاب المغناطيسية المختلفة',example:'انجذاب القطب الشمالي نحو الجنوبي',note:'الأقطاب المختلفة تتجاذب',icon:'💕'},
+{title:'التنافر',def:'قوة تباعد بين الأقطاب المغناطيسية المتشابهة',example:'تنافر قطبين شماليين',note:'الأقطاب المتشابهة تتنافر',icon:'↔️'},
+{title:'شدة المجال',def:'مقدار القوة المغناطيسية في نقطة معينة',example:'المجال أقوى قرب الأقطاب',note:'تقاس بوحدة التسلا',icon:'📊'},
+];
+
+function renderConcepts(){
+const grid=document.getElementById('concepts-grid');
+grid.innerHTML=concepts.map((c,i)=>`<div class="concept-card bg-white border border-cyan-100 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept(${i})"><div class="text-3xl mb-2">${c.icon}</div><h3 class="font-bold text-cyan-700">${c.title}</h3><p class="text-xs text-gray-400 mt-1">اضغط للتفاصيل</p></div>`).join('');
+}
+
+function showConcept(i){
+const c=concepts[i];
+document.getElementById('modal-title').textContent=c.icon+' '+c.title;
+document.getElementById('modal-def').textContent=c.def;
+document.getElementById('modal-example').textContent='💡 مثال: '+c.example;
+document.getElementById('modal-note').textContent='⚠️ '+c.note;
+document.getElementById('concept-modal').classList.remove('hidden');
+drawConceptAnim(i);
+}
+
+function drawConceptAnim(i){
+const cv=document.getElementById('modal-canvas');
+const ctx=cv.getContext('2d');
+ctx.clearRect(0,0,300,120);
+ctx.strokeStyle='#0e7490';ctx.lineWidth=2;
+// Draw a simple magnet with field lines
+const cx=150,cy=60;
+ctx.fillStyle='#dc2626';ctx.fillRect(cx-40,cy-12,40,24);
+ctx.fillStyle='#3b82f6';ctx.fillRect(cx,cy-12,40,24);
+ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';
+ctx.fillText('N',cx-20,cy+5);ctx.fillText('S',cx+20,cy+5);
+// field lines
+ctx.strokeStyle='#059669';ctx.lineWidth=1;
+for(let a=-2;a<=2;a++){
+ctx.beginPath();
+const startY=cy+a*8;
+ctx.moveTo(cx-40,startY);
+ctx.quadraticCurveTo(cx-80,startY+a*15,cx-40,startY+a*3);
+ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(cx+40,startY);
+ctx.quadraticCurveTo(cx+80,startY+a*15,cx+40,startY+a*3);
+ctx.stroke();
+}
+}
+
+// === MAGNETIC FIELD CALCULATIONS ===
+function magneticField(px,py,mx,my,angle,strength){
+const rad=angle*Math.PI/180;
+const halfLen=40;
+// North pole position
+const nx=mx-halfLen*Math.cos(rad), ny=my-halfLen*Math.sin(rad);
+// South pole position
+const sx=mx+halfLen*Math.cos(rad), sy=my+halfLen*Math.sin(rad);
+const s=strength/50;
+// Field from north pole (positive)
+let dnx=px-nx,dny=py-ny;
+let dn=Math.sqrt(dnx*dnx+dny*dny)+1;
+let bxN=s*dnx/(dn*dn*dn)*1e4;
+let byN=s*dny/(dn*dn*dn)*1e4;
+// Field from south pole (negative)
+let dsx=px-sx,dsy=py-sy;
+let ds=Math.sqrt(dsx*dsx+dsy*dsy)+1;
+let bxS=-s*dsx/(ds*ds*ds)*1e4;
+let byS=-s*dsy/(ds*ds*ds)*1e4;
+return{bx:bxN+bxS,by:byN+byS};
+}
+
+// === LAB SECTION ===
+let labMagX=400,labMagY=250;
+let labDragging=false;
+
+function drawLab(){
+const cv=document.getElementById('lab-canvas');
+if(!cv||cv.offsetParent===null)return;
+const ctx=cv.getContext('2d');
+const w=cv.width,h=cv.height;
+ctx.clearRect(0,0,w,h);
+
+const str=+document.getElementById('lab-str').value;
+const numLines=+document.getElementById('lab-lines').value;
+const angle=+document.getElementById('lab-angle').value;
+const rad=angle*Math.PI/180;
+const halfLen=40;
+
+document.getElementById('lab-str-val').textContent=str;
+document.getElementById('lab-lines-val').textContent=numLines;
+document.getElementById('lab-angle-val').textContent=angle;
+
+// Draw field lines
+ctx.lineWidth=1.5;
+for(let i=0;i<numLines;i++){
+const a=(i/numLines)*Math.PI*2;
+const startX=labMagX-halfLen*Math.cos(rad)+8*Math.cos(a);
+const startY=labMagY-halfLen*Math.sin(rad)+8*Math.sin(a);
+ctx.beginPath();
+ctx.strokeStyle=`hsl(${160+i*5},70%,40%)`;
+let px=startX,py=startY;
+ctx.moveTo(px,py);
+for(let step=0;step<200;step++){
+const f=magneticField(px,py,labMagX,labMagY,angle,str);
+const mag=Math.sqrt(f.bx*f.bx+f.by*f.by)+0.001;
+px+=f.bx/mag*3;
+py+=f.by/mag*3;
+if(px<0||px>w||py<0||py>h)break;
+ctx.lineTo(px,py);
+}
+ctx.stroke();
+// Draw arrows
+if(i%2===0){
+const f=magneticField(startX+30*Math.cos(a),startY+30*Math.sin(a),labMagX,labMagY,angle,str);
+const mag=Math.sqrt(f.bx*f.bx+f.by*f.by)+0.001;
+const ax=startX+30*Math.cos(a),ay=startY+30*Math.sin(a);
+drawArrow(ctx,ax,ay,Math.atan2(f.by,f.bx));
+}
+}
+
+// Draw magnet
+drawMagnet(ctx,labMagX,labMagY,angle,halfLen);
+
+// Update measurements
+document.getElementById('meas-strength').textContent=str;
+document.getElementById('meas-lines').textContent=numLines;
+document.getElementById('meas-dir').textContent=angle;
+}
+
+function drawMagnet(ctx,x,y,angle,halfLen){
+const rad=angle*Math.PI/180;
+ctx.save();
+ctx.translate(x,y);
+ctx.rotate(rad);
+// North (red)
+ctx.fillStyle='#dc2626';
+ctx.fillRect(-halfLen,-15,halfLen,30);
+ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.textAlign='center';
+ctx.fillText('N',-halfLen/2,5);
+// South (blue)
+ctx.fillStyle='#3b82f6';
+ctx.fillRect(0,-15,halfLen,30);
+ctx.fillStyle='#fff';
+ctx.fillText('S',halfLen/2,5);
+ctx.restore();
+}
+
+function drawArrow(ctx,x,y,angle){
+ctx.save();
+ctx.translate(x,y);
+ctx.rotate(angle);
+ctx.beginPath();
+ctx.moveTo(0,0);ctx.lineTo(-6,-3);ctx.lineTo(-6,3);ctx.closePath();
+ctx.fillStyle=ctx.strokeStyle;ctx.fill();
+ctx.restore();
+}
+
+// Lab drag
+const labCv=document.getElementById('lab-canvas');
+labCv.addEventListener('mousedown',e=>{
+const rect=labCv.getBoundingClientRect();
+const sx=labCv.width/rect.width;
+const mx=(e.clientX-rect.left)*sx,my=(e.clientY-rect.top)*(labCv.height/rect.height);
+if(Math.abs(mx-labMagX)<50&&Math.abs(my-labMagY)<30)labDragging=true;
+});
+labCv.addEventListener('mousemove',e=>{
+if(!labDragging)return;
+const rect=labCv.getBoundingClientRect();
+labMagX=(e.clientX-rect.left)*(labCv.width/rect.width);
+labMagY=(e.clientY-rect.top)*(labCv.height/rect.height);
+});
+labCv.addEventListener('mouseup',()=>labDragging=false);
+labCv.addEventListener('mouseleave',()=>labDragging=false);
+
+// === FILINGS ===
+let filings=[];
+function resetFilings(){
+const count=+document.getElementById('fil-count').value;
+document.getElementById('fil-count-val').textContent=count;
+filings=[];
+for(let i=0;i<count;i++){
+filings.push({x:Math.random()*800,y:Math.random()*500,angle:0});
+}
+}
+resetFilings();
+
+function drawFilings(){
+const cv=document.getElementById('filings-canvas');
+if(!cv||cv.offsetParent===null)return;
+const ctx=cv.getContext('2d');
+const w=cv.width,h=cv.height;
+ctx.clearRect(0,0,w,h);
+const str=+document.getElementById('fil-str').value;
+document.getElementById('fil-str-val').textContent=str;
+
+// Draw magnet in center
+drawMagnet(ctx,400,250,0,40);
+
+// Update and draw filings
+filings.forEach(f=>{
+const field=magneticField(f.x,f.y,400,250,0,str);
+const targetAngle=Math.atan2(field.by,field.bx);
+f.angle+=(targetAngle-f.angle)*0.1;
+ctx.save();
+ctx.translate(f.x,f.y);
+ctx.rotate(f.angle);
+ctx.fillStyle='#4b5563';
+ctx.fillRect(-4,-1,8,2);
+ctx.restore();
+});
+}
+
+// === COMPASS ===
+let compassX=500,compassY=200,compassDragging=false;
+function drawCompass(){
+const cv=document.getElementById('compass-canvas');
+if(!cv||cv.offsetParent===null)return;
+const ctx=cv.getContext('2d');
+const w=cv.width,h=cv.height;
+ctx.clearRect(0,0,w,h);
+
+// Draw magnet
+drawMagnet(ctx,400,250,0,40);
+
+// Draw field lines lightly
+ctx.globalAlpha=0.2;ctx.strokeStyle='#0e7490';ctx.lineWidth=1;
+for(let i=0;i<12;i++){
+const a=(i/12)*Math.PI*2;
+let px=400-40+8*Math.cos(a),py=250+8*Math.sin(a);
+ctx.beginPath();ctx.moveTo(px,py);
+for(let step=0;step<150;step++){
+const f=magneticField(px,py,400,250,0,50);
+const mag=Math.sqrt(f.bx*f.bx+f.by*f.by)+0.001;
+px+=f.bx/mag*3;py+=f.by/mag*3;
+if(px<0||px>w||py<0||py>h)break;
+ctx.lineTo(px,py);
+}
+ctx.stroke();
+}
+ctx.globalAlpha=1;
+
+// Draw compass
+const field=magneticField(compassX,compassY,400,250,0,50);
+const angle=Math.atan2(field.by,field.bx);
+
+ctx.save();
+ctx.translate(compassX,compassY);
+// Compass body
+ctx.beginPath();ctx.arc(0,0,25,0,Math.PI*2);
+ctx.fillStyle='#fff';ctx.fill();
+ctx.strokeStyle='#0e7490';ctx.lineWidth=2;ctx.stroke();
+// Needle
+ctx.rotate(angle);
+ctx.beginPath();ctx.moveTo(0,-20);ctx.lineTo(4,0);ctx.lineTo(0,20);ctx.lineTo(-4,0);ctx.closePath();
+ctx.fillStyle='#dc2626';ctx.fill();
+ctx.beginPath();ctx.moveTo(0,20);ctx.lineTo(4,0);ctx.lineTo(0,-20);ctx.lineTo(-4,0);ctx.closePath();
+ctx.fillStyle='#fff';ctx.fill();
+ctx.restore();
+
+// Direction label
+ctx.fillStyle='#0e7490';ctx.font='12px Noto Kufi Arabic';ctx.textAlign='center';
+ctx.fillText('اسحب البوصلة',compassX,compassY+40);
+
+document.getElementById('meas-dist').textContent=Math.round(Math.sqrt((compassX-400)**2+(compassY-250)**2))+'px';
+document.getElementById('meas-dir').textContent=Math.round(angle*180/Math.PI);
+}
+
+const compassCv=document.getElementById('compass-canvas');
+compassCv.addEventListener('mousedown',e=>{
+const rect=compassCv.getBoundingClientRect();
+const mx=(e.clientX-rect.left)*(compassCv.width/rect.width);
+const my=(e.clientY-rect.top)*(compassCv.height/rect.height);
+if(Math.abs(mx-compassX)<30&&Math.abs(my-compassY)<30)compassDragging=true;
+});
+compassCv.addEventListener('mousemove',e=>{
+if(!compassDragging)return;
+const rect=compassCv.getBoundingClientRect();
+compassX=(e.clientX-rect.left)*(compassCv.width/rect.width);
+compassY=(e.clientY-rect.top)*(compassCv.height/rect.height);
+});
+compassCv.addEventListener('mouseup',()=>compassDragging=false);
+
+// === POLES ===
+let polesMode='NS';
+function setPoles(mode){polesMode=mode;document.getElementById('poles-desc').textContent=
+mode==='NN'?'تنافر: القطبان الشماليان يتنافران ويتباعدان':
+mode==='SS'?'تنافر: القطبان الجنوبيان يتنافران ويتباعدان':
+'تجاذب: القطب الشمالي ينجذب نحو القطب الجنوبي';}
+setPoles('NS');
+
+function drawPoles(){
+const cv=document.getElementById('poles-canvas');
+if(!cv||cv.offsetParent===null)return;
+const ctx=cv.getContext('2d');
+const w=cv.width,h=cv.height;
+ctx.clearRect(0,0,w,h);
+
+const m1x=280,m1y=250,m2x=520,m2y=250;
+const angle1=0,angle2=180;
+
+// Draw both magnets
+drawMagnet(ctx,m1x,m1y,0,35);
+drawMagnet(ctx,m2x,m2y,polesMode==='NS'?0:180,35);
+
+// Draw force arrows
+if(polesMode==='NS'){
+ctx.strokeStyle='#16a34a';ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(m1x+50,m1y);ctx.lineTo(m2x-50,m1y);ctx.stroke();
+ctx.fillStyle='#16a34a';ctx.font='bold 14px Noto Kufi Arabic';ctx.textAlign='center';
+ctx.fillText('← تجاذب →',400,230);
+// Field lines connecting
+ctx.strokeStyle='#059669';ctx.lineWidth=1.5;
+for(let i=-2;i<=2;i++){
+ctx.beginPath();
+ctx.moveTo(m1x+35,m1y+i*10);
+ctx.quadraticCurveTo(400,m1y+i*20,m2x-35,m2y+i*10);
+ctx.stroke();
+}
+}else{
+ctx.strokeStyle='#dc2626';ctx.lineWidth=3;
+ctx.fillStyle='#dc2626';ctx.font='bold 14px Noto Kufi Arabic';ctx.textAlign='center';
+ctx.fillText('→ تنافر ←',400,230);
+// Repelling field lines
+ctx.strokeStyle='#dc2626';ctx.lineWidth=1.5;
+for(let i=-2;i<=2;i++){
+ctx.beginPath();ctx.moveTo(m1x+35,m1y+i*8);
+ctx.quadraticCurveTo(m1x+70,m1y+i*25,m1x+35,m1y+i*15);ctx.stroke();
+ctx.beginPath();ctx.moveTo(m2x-35,m2y+i*8);
+ctx.quadraticCurveTo(m2x-70,m2y+i*25,m2x-35,m2y+i*15);ctx.stroke();
+}
+}
+}
+
+// === SHAPES ===
+let currentShape='bar';
+function setShape(s){currentShape=s;}
+
+function drawShapes(){
+const cv=document.getElementById('shapes-canvas');
+if(!cv||cv.offsetParent===null)return;
+const ctx=cv.getContext('2d');
+const w=cv.width,h=cv.height;
+ctx.clearRect(0,0,w,h);
+const cx=w/2,cy=h/2;
+
+if(currentShape==='bar'){
+drawMagnet(ctx,cx,cy,0,50);
+// Field lines
+ctx.strokeStyle='#059669';ctx.lineWidth=1.5;
+for(let i=0;i<14;i++){
+const a=(i/14)*Math.PI*2;
+let px=cx-50+6*Math.cos(a),py=cy+6*Math.sin(a);
+ctx.beginPath();ctx.moveTo(px,py);
+for(let step=0;step<200;step++){
+const f=magneticField(px,py,cx,cy,0,60);
+const mag=Math.sqrt(f.bx*f.bx+f.by*f.by)+0.001;
+px+=f.bx/mag*3;py+=f.by/mag*3;
+if(px<0||px>w||py<0||py>h)break;
+ctx.lineTo(px,py);
+}
+ctx.stroke();
+}
+document.getElementById('meas-type').textContent='قضيب';
+}else if(currentShape==='horseshoe'){
+// Draw U shape
+ctx.fillStyle='#dc2626';
+ctx.fillRect(cx-60,cy-60,20,120);
+ctx.fillStyle='#3b82f6';
+ctx.fillRect(cx+40,cy-60,20,120);
+ctx.fillStyle='#6b7280';
+ctx.fillRect(cx-60,cy-60,120,20);
+ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';
+ctx.fillText('N',cx-50,cy+50);ctx.fillText('S',cx+50,cy+50);
+// Field lines between poles
+ctx.strokeStyle='#059669';ctx.lineWidth=1.5;
+for(let i=0;i<8;i++){
+const offset=(i-3.5)*8;
+ctx.beginPath();
+ctx.moveTo(cx-50,cy+60);
+ctx.quadraticCurveTo(cx-50+offset,cy+90+Math.abs(offset),cx+50,cy+60);
+ctx.stroke();
+}
+document.getElementById('meas-type').textContent='حدوة حصان';
+}else if(currentShape==='ring'){
+ctx.beginPath();ctx.arc(cx,cy,50,0,Math.PI*2);
+ctx.lineWidth=20;ctx.strokeStyle='#6b7280';ctx.stroke();
+// Poles
+ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(cx,cy-50,12,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#3b82f6';ctx.beginPath();ctx.arc(cx,cy+50,12,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#fff';ctx.font='bold 10px sans-serif';ctx.textAlign='center';
+ctx.fillText('N',cx,cy-47);ctx.fillText('S',cx,cy+53);
+// Field lines
+ctx.strokeStyle='#059669';ctx.lineWidth=1.5;
+for(let i=0;i<10;i++){
+const a=(i/10)*Math.PI*2;
+let px=cx+70*Math.cos(a),py=cy+70*Math.sin(a);
+ctx.beginPath();ctx.moveTo(px,py);
+for(let step=0;step<100;step++){
+const f1=magneticField(px,py,cx,cy-50,90,40);
+const f2=magneticField(px,py,cx,cy+50,270,40);
+const bx=f1.bx+f2.bx,by=f1.by+f2.by;
+const mag=Math.sqrt(bx*bx+by*by)+0.001;
+px+=bx/mag*3;py+=by/mag*3;
+if(px<0||px>w||py<0||py>h)break;
+ctx.lineTo(px,py);
+}
+ctx.stroke();
+}
+document.getElementById('meas-type').textContent='حلقي';
+}
+}
+
+// === INTRO ANIMATION ===
+let introTime=0;
+function drawIntro(){
+const cv=document.getElementById('intro-canvas');
+if(!cv||cv.offsetParent===null)return;
+const ctx=cv.getContext('2d');
+const w=cv.width,h=cv.height;
+ctx.clearRect(0,0,w,h);
+introTime++;
+
+const cx=w/2,cy=h/2;
+// Magnet
+drawMagnet(ctx,cx,cy,0,50);
+
+// Iron filings appearing over time
+const numFilings=Math.min(introTime*2,400);
+for(let i=0;i<numFilings;i++){
+const seed=i*1234.5678;
+const fx=(Math.sin(seed)*0.5+0.5)*w;
+const fy=(Math.cos(seed*2.1)*0.5+0.5)*h;
+const field=magneticField(fx,fy,cx,cy,0,50);
+const angle=Math.atan2(field.by,field.bx);
+ctx.save();
+ctx.translate(fx,fy);ctx.rotate(angle);
+ctx.fillStyle='rgba(75,85,99,0.6)';
+ctx.fillRect(-3,-0.5,6,1);
+ctx.restore();
+}
+
+// Field lines with animation
+ctx.globalAlpha=Math.min(introTime/100,0.7);
+ctx.strokeStyle='#059669';ctx.lineWidth=1.5;
+for(let i=0;i<12;i++){
+const a=(i/12)*Math.PI*2;
+let px=cx-50+6*Math.cos(a),py=cy+6*Math.sin(a);
+ctx.beginPath();ctx.moveTo(px,py);
+const maxSteps=Math.min(introTime,150);
+for(let step=0;step<maxSteps;step++){
+const f=magneticField(px,py,cx,cy,0,50);
+const mag=Math.sqrt(f.bx*f.bx+f.by*f.by)+0.001;
+px+=f.bx/mag*3;py+=f.by/mag*3;
+if(px<0||px>w||py<0||py>h)break;
+ctx.lineTo(px,py);
+}
+ctx.stroke();
+}
+ctx.globalAlpha=1;
+}
+
+// === APPLICATIONS ===
+function renderApps(){
+const apps=[
+{title:'البوصلة',desc:'تستخدم إبرة مغناطيسية لتحديد الاتجاهات',icon:'🧭'},
+{title:'المحركات الكهربائية',desc:'تحول الطاقة الكهربائية لحركة باستخدام المجال المغناطيسي',icon:'⚙️'},
+{title:'المولدات الكهربائية',desc:'تولد الكهرباء بتحريك موصل في مجال مغناطيسي',icon:'🔋'},
+{title:'السماعات',desc:'تحول الإشارات الكهربائية لصوت عبر المجال المغناطيسي',icon:'🔊'},
+{title:'بطاقات التخزين',desc:'تخزن البيانات بترتيب جزيئات مغناطيسية على سطحها',icon:'💾'},
+{title:'الرنين المغناطيسي',desc:'يستخدم مجالات مغناطيسية قوية لتصوير الجسم',icon:'🏥'},
+];
+document.getElementById('apps-grid').innerHTML=apps.map(a=>`<div class="bg-white rounded-xl p-5 shadow-md border border-cyan-100 hover:shadow-lg transition"><div class="text-3xl mb-2">${a.icon}</div><h3 class="font-bold text-cyan-700 mb-1">${a.title}</h3><p class="text-sm text-gray-600">${a.desc}</p></div>`).join('');
+}
+
+// === QUIZ ===
+const quizQuestions=[
+{q:'خطوط المجال المغناطيسي تخرج من:',type:'mc',opts:['القطب الجنوبي','القطب الشمالي','المنتصف','لا تخرج من أي مكان'],ans:1},
+{q:'خطوط المجال المغناطيسي يمكن أن تتقاطع',type:'tf',ans:false},
+{q:'كثافة خطوط المجال تزداد عند:',type:'mc',opts:['المنتصف','بعيداً عن المغناطيس','قرب الأقطاب','في كل مكان بالتساوي'],ans:2},
+{q:'الأقطاب المتشابهة تتنافر',type:'tf',ans:true},
+{q:'البوصلة تعمل بسبب:',type:'mc',opts:['الجاذبية','المجال الكهربائي','المجال المغناطيسي للأرض','الرياح'],ans:2},
+{q:'المجال المغناطيسي يمكن رؤيته بالعين المجردة',type:'tf',ans:false},
+{q:'برادة الحديد حول المغناطيس تصطف:',type:'mc',opts:['عشوائياً','وفق خطوط المجال','في خط مستقيم','لا تتأثر'],ans:1},
+{q:'خطوط المجال داخل المغناطيس تسير من الجنوبي للشمالي',type:'tf',ans:true},
+{q:'وحدة قياس شدة المجال المغناطيسي هي:',type:'mc',opts:['النيوتن','الأمبير','التسلا','الفولت'],ans:2},
+{q:'القطب الشمالي للمغناطيس ينجذب نحو القطب الجنوبي',type:'tf',ans:true},
+];
+let quizIndex=0,quizScore=0;
+
+function renderQuestion(){
+const q=quizQuestions[quizIndex];
+const container=document.getElementById('quiz-container');
+document.getElementById('q-num').textContent=quizIndex+1;
+document.getElementById('quiz-next').classList.add('hidden');
+let html=`<p class="text-lg font-bold mb-4 text-gray-800">${q.q}</p>`;
+if(q.type==='mc'){
+html+=q.opts.map((o,i)=>`<button onclick="answerQuiz(${i})" class="quiz-opt block w-full text-right p-3 mb-2 bg-cyan-50 hover:bg-cyan-100 rounded-lg transition border border-cyan-200 text-gray-700">${o}</button>`).join('');
+}else{
+html+=`<div class="flex gap-3"><button onclick="answerQuiz(true)" class="quiz-opt flex-1 p-3 bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg font-bold text-green-700">صح ✓</button><button onclick="answerQuiz(false)" class="quiz-opt flex-1 p-3 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg font-bold text-red-700">خطأ ✗</button></div>`;
+}
+container.innerHTML=html;
+}
+
+function answerQuiz(answer){
+const q=quizQuestions[quizIndex];
+const correct=answer===q.ans;
+if(correct)quizScore++;
+document.getElementById('q-score').textContent=quizScore;
+document.querySelectorAll('.quiz-opt').forEach(b=>{b.disabled=true;b.classList.add('opacity-50','cursor-not-allowed')});
+const container=document.getElementById('quiz-container');
+container.innerHTML+=`<div class="mt-3 p-3 rounded-lg ${correct?'bg-green-50 border border-green-200':'bg-red-50 border border-red-200'}"><p class="font-bold ${correct?'text-green-600':'text-red-600'}">${correct?'إجابة صحيحة! 🎉':'إجابة خاطئة ✗'}</p></div>`;
+if(quizIndex<quizQuestions.length-1)document.getElementById('quiz-next').classList.remove('hidden');
+else{
+document.getElementById('quiz-final').classList.remove('hidden');
+document.getElementById('quiz-final').innerHTML=`<p class="text-2xl font-bold text-cyan-700 mb-2">انتهى الاختبار!</p><p class="text-lg">حصلت على <span class="text-amber-600 font-bold">${quizScore}</span> من 10</p><p class="mt-2 text-sm text-gray-500">${quizScore>=8?'ممتاز! 🌟':quizScore>=5?'جيد! 📚':'راجع الدرس وأعد المحاولة 💪'}</p><button onclick="resetQuiz()" class="mt-3 px-4 py-2 bg-cyan-600 text-white rounded-lg font-bold">إعادة</button>`;
+}
+}
+function nextQuestion(){quizIndex++;renderQuestion();}
+function resetQuiz(){quizIndex=0;quizScore=0;document.getElementById('q-score').textContent=0;document.getElementById('quiz-final').classList.add('hidden');renderQuestion();}
+
+// === ANIMATION LOOP ===
+function animate(){
+const sec=document.querySelector('[id^="sec-"]:not(.hidden)');
+if(sec){
+const id=sec.id.replace('sec-','');
+if(id==='intro')drawIntro();
+if(id==='lab')drawLab();
+if(id==='filings')drawFilings();
+if(id==='compass')drawCompass();
+if(id==='poles')drawPoles();
+if(id==='shapes')drawShapes();
+}
+requestAnimationFrame(animate);
+}
+
+// === INIT ===
+renderConcepts();
+renderApps();
+renderQuestion();
+animate();
+lucide.createIcons();
+</script>
+ </body>
+</html>

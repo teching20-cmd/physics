@@ -1,0 +1,193 @@
+/*=========================================
+    تجربة قوة الطفو في السوائل - الأنماط
+=========================================*/
+
+* {
+    font-family: 'Noto Kufi Arabic', sans-serif;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    box-sizing: border-box;
+}
+
+.app-wrapper {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Water tank */
+.water-tank {
+    background: linear-gradient(180deg, rgba(59,130,246,0.1) 0%, rgba(59,130,246,0.4) 30%, rgba(30,64,175,0.7) 100%);
+    border: 3px solid #1e40af;
+    border-radius: 0 0 12px 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.water-tank::before {
+    content: '';
+    position: absolute;
+    top: 28%;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.4);
+    animation: wave 3s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: translateX(-5px) scaleY(1); }
+    50% { transform: translateX(5px) scaleY(1.5); }
+}
+
+/* Floating objects */
+.floating-obj {
+    transition: top 1.5s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.3s;
+    cursor: grab;
+    position: absolute;
+}
+
+.floating-obj:active {
+    cursor: grabbing;
+}
+
+/* Force arrows */
+.force-arrow-up {
+    animation: pulseUp 1.5s ease-in-out infinite;
+}
+
+.force-arrow-down {
+    animation: pulseDown 1.5s ease-in-out infinite;
+}
+
+@keyframes pulseUp {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+@keyframes pulseDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+}
+
+/* Concept card flip (reserved for future use) */
+.card-flip {
+    perspective: 1000px;
+}
+
+.card-flip-inner {
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card-flip:hover .card-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    backface-visibility: hidden;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Bubbles */
+.bubble {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    animation: rise 4s infinite;
+}
+
+@keyframes rise {
+    0% { bottom: 0; opacity: 0.7; }
+    100% { bottom: 100%; opacity: 0; }
+}
+
+/* Navigation */
+.nav-btn {
+    transition: all 0.3s;
+}
+
+.nav-btn.active {
+    background: #1d4ed8;
+    color: #ffffff;
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(29,78,216,0.3);
+}
+
+/* Section fade-in */
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Intro animation */
+.intro-float {
+    animation: introFloat 3s ease-in-out infinite;
+}
+
+@keyframes introFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.intro-sink {
+    animation: introSink 3s ease-in-out infinite;
+}
+
+@keyframes introSink {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+}
+
+.progress-ring {
+    transition: stroke-dashoffset 0.5s;
+}
+
+input[type=range] {
+    direction: ltr;
+}
+
+/* Concept cards */
+.concept-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.concept-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+/* Back-to-site footer */
+.experiment-back-footer {
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+
+.experiment-back-footer a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.experiment-back-footer a:hover {
+    text-decoration: underline;
+}

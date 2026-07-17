@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>استكشاف أنواع الموجات</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+* { font-family: 'Noto Kufi Arabic', sans-serif; }
+html, body { height: 100%; margin: 0; }
+.app-wrapper { height: 100%; overflow-y: auto; overflow-x: hidden; }
+.nav-btn { transition: all 0.3s; }
+.nav-btn.active { background: #0e7490; color: white; transform: scale(1.05); }
+.fade-in { animation: fadeIn 0.5s ease-out; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+.concept-card { transition: transform 0.3s, box-shadow 0.3s; }
+.concept-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+input[type=range] { direction: ltr; }
+canvas { display: block; }
+</style>
+  <script>
+tailwind.config = {
+  theme: { extend: { colors: {
+    teal: {50:'#f0fdfa',100:'#ccfbf1',200:'#99f6e4',300:'#5eead4',400:'#2dd4bf',500:'#14b8a6',600:'#0d9488',700:'#0f766e',800:'#115e59',900:'#134e4a'},
+    cyan: {50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',300:'#67e8f9',400:'#22d3ee',500:'#06b6d4',600:'#0891b2',700:'#0e7490',800:'#155e75',900:'#164e63'}
+  }}}
+}
+</script>
+ </head>
+ <body data-template-id="__page-root" class="h-full bg-gradient-to-b from-cyan-50 to-white text-gray-800">
+  <div class="app-wrapper w-full" id="app">
+   <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-cyan-100 px-4 py-3 shadow-sm">
+    <div class="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
+     <h1 data-template-id="site-title" class="canva-text text-lg font-bold text-cyan-700">استكشاف أنواع الموجات</h1>
+     <div class="flex flex-wrap gap-1 text-xs"><button onclick="showSection('intro')" class="nav-btn active px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="intro">المقدمة</button> <button onclick="showSection('concepts')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="concepts">المفاهيم</button> <button onclick="showSection('transverse')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="transverse">المستعرضة</button> <button onclick="showSection('longitudinal')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="longitudinal">الطولية</button> <button onclick="showSection('compare')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="compare">المقارنة</button> <button onclick="showSection('science')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="science">المفهوم العلمي</button> <button onclick="showSection('apps')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="apps">التطبيقات</button> <button onclick="showSection('quiz')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="quiz">الاختبار</button> <button onclick="showSection('summary')" class="nav-btn px-3 py-1.5 rounded-full bg-cyan-50 text-cyan-700" data-nav="summary">الملخص</button>
+     </div>
+    </div>
+   </nav>
+   <main class="max-w-6xl mx-auto px-4 py-6"><!-- INTRO -->
+    <section id="sec-intro" class="fade-in">
+     <div class="text-center mb-8">
+      <h2 data-template-id="intro-title" class="canva-text text-3xl font-extrabold text-cyan-800 mb-4">استكشاف أنواع الموجات</h2>
+      <p data-template-id="intro-desc" class="canva-text text-lg text-gray-600 max-w-2xl mx-auto mb-6">تجربة تفاعلية للتعرف على أنواع الموجات المختلفة وخصائصها من خلال محاكاة حية ورسوم متحركة.</p>
+      <div data-template-id="intro-question-box" class="canva-card bg-gradient-to-r from-teal-50 to-cyan-50 border border-teal-200 rounded-xl p-6 max-w-xl mx-auto mb-8">
+       <p data-template-id="intro-question" class="canva-text text-xl font-bold text-teal-700">هل تعلم أن الموجة تنقل الطاقة من مكان لآخر دون أن تنقل معها المادة؟</p>
+      </div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 text-center">
+       <canvas id="intro-water" width="250" height="150" class="mx-auto rounded-lg"></canvas>
+       <p data-template-id="intro-water-label" class="canva-text mt-2 font-semibold text-cyan-700">موجات الماء</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 text-center">
+       <canvas id="intro-rope" width="250" height="150" class="mx-auto rounded-lg"></canvas>
+       <p data-template-id="intro-rope-label" class="canva-text mt-2 font-semibold text-cyan-700">موجات الحبل</p>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 text-center">
+       <canvas id="intro-sound" width="250" height="150" class="mx-auto rounded-lg"></canvas>
+       <p data-template-id="intro-sound-label" class="canva-text mt-2 font-semibold text-cyan-700">موجات الصوت</p>
+      </div>
+     </div>
+    </section><!-- CONCEPTS -->
+    <section id="sec-concepts" class="fade-in hidden">
+     <h2 data-template-id="concepts-title" class="canva-text text-2xl font-bold text-cyan-800 mb-2 text-center">المفاهيم الأساسية</h2>
+     <p data-template-id="concepts-subtitle" class="canva-text text-gray-500 text-center mb-6 text-sm">اضغط على أي بطاقة للتعرف على تعريفها ومثال عليها</p>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="concepts-grid"></div>
+     <div id="concept-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" onclick="this.classList.add('hidden')">
+      <div class="bg-white rounded-2xl p-6 max-w-md w-full border border-cyan-200 shadow-2xl" onclick="event.stopPropagation()">
+       <h3 id="modal-title" class="text-xl font-bold text-cyan-700 mb-3"></h3>
+       <p id="modal-def" class="text-gray-700 mb-3"></p>
+       <p id="modal-example" class="text-sm text-teal-600 mb-3"></p>
+       <p id="modal-note" class="text-xs text-amber-600 mb-3"></p>
+       <canvas id="modal-canvas" width="300" height="100" class="mx-auto mb-3 rounded-lg bg-cyan-50"></canvas><button onclick="document.getElementById('concept-modal').classList.add('hidden')" class="w-full py-2 bg-cyan-600 rounded-lg text-white font-bold">إغلاق</button>
+      </div>
+     </div>
+    </section><!-- TRANSVERSE -->
+    <section id="sec-transverse" class="fade-in hidden">
+     <h2 data-template-id="trans-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">الموجة المستعرضة</h2>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 mb-4">
+      <canvas id="trans-canvas" width="800" height="300" class="w-full rounded-lg"></canvas>
+     </div>
+     <div class="flex flex-wrap gap-3 justify-center mb-4"><button onclick="toggleTransverse()" id="trans-toggle" class="px-4 py-2 bg-cyan-600 text-white rounded-lg font-bold">إيقاف</button>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+       <label class="text-sm text-gray-600">السعة: <span id="trans-amp-val">40</span></label><input type="range" id="trans-amp" min="10" max="80" value="40" class="w-full" oninput="document.getElementById('trans-amp-val').textContent=this.value">
+      </div>
+      <div>
+       <label class="text-sm text-gray-600">التردد: <span id="trans-freq-val">2</span></label><input type="range" id="trans-freq" min="1" max="6" value="2" step="0.5" class="w-full" oninput="document.getElementById('trans-freq-val').textContent=this.value">
+      </div>
+      <div>
+       <label class="text-sm text-gray-600">السرعة: <span id="trans-speed-val">3</span></label><input type="range" id="trans-speed" min="1" max="8" value="3" class="w-full" oninput="document.getElementById('trans-speed-val').textContent=this.value">
+      </div>
+     </div>
+    </section><!-- LONGITUDINAL -->
+    <section id="sec-longitudinal" class="fade-in hidden">
+     <h2 data-template-id="long-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">الموجة الطولية</h2>
+     <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100 mb-4">
+      <canvas id="long-canvas" width="800" height="300" class="w-full rounded-lg"></canvas>
+     </div>
+     <div class="flex flex-wrap gap-3 justify-center mb-4"><button onclick="toggleLongitudinal()" id="long-toggle" class="px-4 py-2 bg-teal-600 text-white rounded-lg font-bold">إيقاف</button>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div>
+       <label class="text-sm text-gray-600">مقدار التضاغط: <span id="long-amp-val">30</span></label><input type="range" id="long-amp" min="5" max="50" value="30" class="w-full" oninput="document.getElementById('long-amp-val').textContent=this.value">
+      </div>
+      <div>
+       <label class="text-sm text-gray-600">التردد: <span id="long-freq-val">2</span></label><input type="range" id="long-freq" min="1" max="5" value="2" step="0.5" class="w-full" oninput="document.getElementById('long-freq-val').textContent=this.value">
+      </div>
+      <div>
+       <label class="text-sm text-gray-600">السرعة: <span id="long-speed-val">3</span></label><input type="range" id="long-speed" min="1" max="8" value="3" class="w-full" oninput="document.getElementById('long-speed-val').textContent=this.value">
+      </div>
+     </div>
+    </section><!-- COMPARE -->
+    <section id="sec-compare" class="fade-in hidden">
+     <h2 data-template-id="compare-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">مقارنة بين الموجة المستعرضة والطولية</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+      <div class="bg-white rounded-xl p-4 shadow-md border border-cyan-100">
+       <h3 data-template-id="compare-trans-label" class="canva-text font-bold text-cyan-700 mb-2 text-center">الموجة المستعرضة</h3>
+       <canvas id="cmp-trans" width="400" height="200" class="w-full rounded-lg"></canvas>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-md border border-teal-100">
+       <h3 data-template-id="compare-long-label" class="canva-text font-bold text-teal-700 mb-2 text-center">الموجة الطولية</h3>
+       <canvas id="cmp-long" width="400" height="200" class="w-full rounded-lg"></canvas>
+      </div>
+     </div>
+     <div class="flex justify-center gap-4 mb-4"><button onclick="toggleCompare()" id="cmp-toggle" class="px-4 py-2 bg-cyan-600 text-white rounded-lg font-bold">إيقاف</button>
+     </div>
+     <div data-template-id="compare-table-container" class="canva-card bg-white rounded-xl p-4 shadow-md border border-cyan-100">
+      <table class="w-full text-sm">
+       <thead>
+        <tr class="bg-cyan-50">
+         <th class="p-2 text-right">الخاصية</th>
+         <th class="p-2 text-right">المستعرضة</th>
+         <th class="p-2 text-right">الطولية</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr class="border-t">
+         <td class="p-2">اتجاه الاهتزاز</td>
+         <td class="p-2">عمودي على الانتشار</td>
+         <td class="p-2">موازٍ للانتشار</td>
+        </tr>
+        <tr class="border-t">
+         <td class="p-2">الشكل</td>
+         <td class="p-2">قمم وقيعان</td>
+         <td class="p-2">تضاغطات وتخلخلات</td>
+        </tr>
+        <tr class="border-t">
+         <td class="p-2">أمثلة</td>
+         <td class="p-2">موجات الحبل، الضوء</td>
+         <td class="p-2">الصوت، النابض</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </section><!-- SCIENCE -->
+    <section id="sec-science" class="fade-in hidden">
+     <h2 data-template-id="science-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">المفهوم العلمي للموجات</h2>
+     <div class="max-w-3xl mx-auto space-y-6">
+      <div data-template-id="science-card-1" class="canva-card bg-white rounded-xl p-6 shadow-md border border-cyan-100">
+       <h3 data-template-id="science-h1" class="canva-text font-bold text-teal-700 mb-2">الموجة تنقل الطاقة لا المادة</h3>
+       <p data-template-id="science-p1" class="canva-text text-gray-600">عند انتشار الموجة تهتز جزيئات الوسط حول موضع اتزانها دون أن تنتقل مع الموجة، وما ينتقل فعليًا هو الطاقة فقط.</p>
+       <canvas id="energy-canvas" width="600" height="120" class="w-full mt-3 rounded-lg bg-cyan-50"></canvas>
+      </div>
+      <div data-template-id="science-card-2" class="canva-card bg-white rounded-xl p-6 shadow-md border border-cyan-100">
+       <h3 data-template-id="science-h2" class="canva-text font-bold text-teal-700 mb-2">العلاقة بين التردد والطول الموجي</h3>
+       <p data-template-id="science-p2" class="canva-text text-gray-600">كلما زاد تردد الموجة قلّ طولها الموجي، فالتردد والطول الموجي متناسبان عكسيًا عند ثبات سرعة الموجة.</p>
+      </div>
+      <div data-template-id="science-card-3" class="canva-card bg-white rounded-xl p-6 shadow-md border border-cyan-100">
+       <h3 data-template-id="science-h3" class="canva-text font-bold text-teal-700 mb-2">سرعة انتشار الموجة</h3>
+       <p data-template-id="science-p3" class="canva-text text-gray-600">تعتمد سرعة الموجة على خصائص الوسط الذي تنتقل خلاله، وتُحسب سرعتها من حاصل ضرب ترددها في طولها الموجي.</p>
+      </div>
+     </div>
+    </section><!-- APPS -->
+    <section id="sec-apps" class="fade-in hidden">
+     <h2 data-template-id="apps-title" class="canva-text text-2xl font-bold text-cyan-800 mb-6 text-center">تطبيقات الموجات في حياتنا</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+       <h3 data-template-id="apps-trans-heading" class="canva-text font-bold text-cyan-700 mb-3">تطبيقات الموجة المستعرضة</h3>
+       <div class="space-y-3" id="apps-trans-list"></div>
+      </div>
+      <div>
+       <h3 data-template-id="apps-long-heading" class="canva-text font-bold text-teal-700 mb-3">تطبيقات الموجة الطولية</h3>
+       <div class="space-y-3" id="apps-long-list"></div>
+      </div>
+     </div>
+    </section><!-- QUIZ -->
+    <section id="sec-quiz" class="fade-in hidden">
+     <h2 data-template-id="quiz-title" class="canva-text text-2xl font-bold text-cyan-800 mb-4 text-center">اختبر معلوماتك</h2>
+     <div class="max-w-2xl mx-auto">
+      <div class="flex justify-between items-center mb-4"><span class="text-sm text-gray-500">السؤال <span id="q-num">1</span>/10</span> <span class="text-sm text-teal-600 font-bold">النتيجة: <span id="q-score">0</span>/10</span>
+      </div>
+      <div id="quiz-container" class="bg-white rounded-xl p-6 shadow-md border border-cyan-100"></div><button id="quiz-next" onclick="nextQuestion()" class="hidden w-full mt-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-lg text-white font-bold transition">السؤال التالي</button>
+      <div id="quiz-final" class="hidden mt-4 text-center p-6 bg-gradient-to-br from-cyan-50 to-teal-50 rounded-xl border border-cyan-200"></div>
+     </div>
+    </section><!-- SUMMARY -->
+    <section id="sec-summary" class="fade-in hidden">
+     <h2 data-template-id="summary-title" class="canva-text text-2xl font-bold text-cyan-800 mb-6 text-center">ملخص التجربة</h2>
+     <div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 shadow-md border border-cyan-100">
+      <div class="text-center mb-6">
+       <div data-template-id="summary-root" class="canva-tag inline-block bg-cyan-600 text-white rounded-full px-6 py-3 font-bold text-lg">الموجات تنقل الطاقة دون نقل المادة</div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+       <div class="bg-cyan-50 rounded-lg p-4 text-center border border-cyan-200">
+        <p class="font-bold text-cyan-700 mb-1">الموجة المستعرضة</p>
+        <p class="text-sm text-gray-600">الاهتزاز عمودي على اتجاه الانتشار</p>
+        <p class="text-xs text-gray-500 mt-1">القمة • القاع • السعة • الطول الموجي</p>
+       </div>
+       <div class="bg-teal-50 rounded-lg p-4 text-center border border-teal-200">
+        <p class="font-bold text-teal-700 mb-1">الموجة الطولية</p>
+        <p class="text-sm text-gray-600">الاهتزاز موازٍ لاتجاه الانتشار</p>
+        <p class="text-xs text-gray-500 mt-1">التضاغط • التخلخل • السعة • الطول الموجي</p>
+       </div>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-4">
+       <p class="font-bold text-amber-700 mb-2 text-center">النقاط الرئيسية</p>
+       <ul class="text-sm text-gray-700 space-y-2 list-disc pr-5">
+        <li>الموجة تنقل الطاقة دون نقل المادة</li>
+        <li>في المستعرضة: الجزيئات تتحرك عمودياً على اتجاه الانتشار</li>
+        <li>في الطولية: الجزيئات تتحرك موازية لاتجاه الانتشار</li>
+        <li>الطول الموجي: المسافة بين قمتين أو تضاغطين متتاليين</li>
+        <li>السعة: أقصى إزاحة عن موضع الاتزان</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- MEASUREMENTS PANEL -->
+    <div id="measurements-panel" class="hidden fixed bottom-4 left-4 bg-white/95 backdrop-blur rounded-xl p-4 shadow-lg border border-cyan-200 z-40 text-sm w-64">
+     <h4 class="font-bold text-cyan-700 mb-2">📊 القياسات المباشرة</h4>
+     <div class="space-y-1 text-gray-600">
+      <p>نوع الموجة: <span id="meas-type" class="font-bold text-gray-800">—</span></p>
+      <p>التردد: <span id="meas-freq" class="font-bold text-gray-800">—</span> Hz</p>
+      <p>السعة: <span id="meas-amp" class="font-bold text-gray-800">—</span> px</p>
+      <p>الطول الموجي: <span id="meas-wl" class="font-bold text-gray-800">—</span> px</p>
+      <p>السرعة: <span id="meas-speed" class="font-bold text-gray-800">—</span></p>
+     </div>
+    </div>
+   </main>
+  </div>
+  <script>
+// === NAVIGATION ===
+function showSection(id) {
+  document.querySelectorAll('[id^="sec-"]').forEach(s => s.classList.add('hidden'));
+  document.getElementById('sec-'+id).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.remove('active');
+    if(b.dataset.nav === id) b.classList.add('active');
+  });
+  const mp = document.getElementById('measurements-panel');
+  if(['transverse','longitudinal','compare'].includes(id)) mp.classList.remove('hidden');
+  else mp.classList.add('hidden');
+  updateMeasurements(id);
+}
+
+// === CONCEPTS ===
+const concepts = [
+  {title:'الموجة',def:'اضطراب ينقل الطاقة من مكان لآخر دون نقل المادة',example:'إلقاء حجر في ماء ساكن',note:'الموجة تنقل طاقة لا مادة',icon:'🌊'},
+  {title:'الوسط الناقل',def:'المادة التي تنتقل خلالها الموجة',example:'الهواء ينقل الصوت، الماء ينقل التموجات',note:'بعض الموجات لا تحتاج وسطاً كالضوء',icon:'🔬'},
+  {title:'الاهتزاز',def:'حركة تكرارية لجزيئات الوسط حول موضع اتزانها',example:'اهتزاز وتر الجيتار',note:'الاهتزاز هو مصدر الموجة',icon:'〰️'},
+  {title:'الطاقة',def:'القدرة على إنجاز شغل، وتنتقل بواسطة الموجات',example:'حرارة الشمس تصلنا عبر الموجات الكهرومغناطيسية',note:'الطاقة تنتقل مع الموجة لا المادة',icon:'⚡'},
+  {title:'الموجة المستعرضة',def:'موجة يكون فيها اهتزاز الجزيئات عمودياً على اتجاه انتشار الموجة',example:'موجات الحبل عند تحريك طرفه لأعلى وأسفل',note:'تتكون من قمم وقيعان',icon:'📈'},
+  {title:'الموجة الطولية',def:'موجة يكون فيها اهتزاز الجزيئات موازياً لاتجاه انتشار الموجة',example:'موجات الصوت في الهواء',note:'تتكون من تضاغطات وتخلخلات',icon:'🔊'},
+  {title:'القمة',def:'أعلى نقطة يصلها الوسط في الموجة المستعرضة',example:'أعلى نقطة في موجة البحر',note:'المسافة من خط الاتزان للقمة = السعة',icon:'⛰️'},
+  {title:'القاع',def:'أخفض نقطة يصلها الوسط في الموجة المستعرضة',example:'أخفض نقطة بين موجتين في البحر',note:'القاع مقابل القمة',icon:'🕳️'},
+  {title:'التضاغط',def:'منطقة تقارب الجزيئات في الموجة الطولية',example:'ضغط حلقات النابض معاً',note:'يقابل القمة في المستعرضة',icon:'🔴'},
+  {title:'التخلخل',def:'منطقة تباعد الجزيئات في الموجة الطولية',example:'تباعد حلقات النابض',note:'يقابل القاع في المستعرضة',icon:'⭕'},
+  {title:'السعة',def:'أقصى إزاحة لجزيء عن موضع اتزانه',example:'كلما سحبت الحبل أكثر زادت سعة الموجة',note:'تتعلق بكمية الطاقة المنقولة',icon:'↕️'},
+  {title:'الطول الموجي',def:'المسافة بين قمتين أو تضاغطين متتاليين',example:'المسافة بين قمتي موجتين في البحر',note:'يُرمز له بـ λ (لامدا)',icon:'📏'},
+];
+
+function renderConcepts() {
+  const grid = document.getElementById('concepts-grid');
+  grid.innerHTML = concepts.map((c,i) => `
+    <div class="concept-card bg-white border border-cyan-100 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept(${i})">
+      <div class="text-3xl mb-2">${c.icon}</div>
+      <h3 class="font-bold text-cyan-700">${c.title}</h3>
+      <p class="text-xs text-gray-400 mt-1">اضغط للتفاصيل</p>
+    </div>
+  `).join('');
+}
+
+function showConcept(i) {
+  const c = concepts[i];
+  document.getElementById('modal-title').textContent = c.icon + ' ' + c.title;
+  document.getElementById('modal-def').textContent = c.def;
+  document.getElementById('modal-example').textContent = '💡 مثال: ' + c.example;
+  document.getElementById('modal-note').textContent = '⚠️ ملاحظة: ' + c.note;
+  document.getElementById('concept-modal').classList.remove('hidden');
+  drawConceptAnim(i);
+}
+
+function drawConceptAnim(i) {
+  const cv = document.getElementById('modal-canvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,300,100);
+  ctx.strokeStyle = '#0e7490'; ctx.lineWidth = 2;
+  if(i === 4 || i === 6 || i === 7 || i === 10 || i === 11) {
+    // transverse wave
+    ctx.beginPath();
+    for(let x=0;x<300;x++) { ctx.lineTo(x, 50 + 30*Math.sin(x*0.05)); }
+    ctx.stroke();
+  } else if(i === 5 || i === 8 || i === 9) {
+    // dots for longitudinal
+    for(let x=10;x<290;x+=12) {
+      const offset = 8*Math.sin(x*0.04);
+      ctx.beginPath(); ctx.arc(x+offset, 50, 4, 0, Math.PI*2);
+      ctx.fillStyle = Math.sin(x*0.04)>0.3?'#dc2626':'#0e7490'; ctx.fill();
+    }
+  } else {
+    ctx.beginPath();
+    for(let x=0;x<300;x++) { ctx.lineTo(x, 50 + 20*Math.sin(x*0.04)); }
+    ctx.stroke();
+  }
+}
+
+// === WAVE SIMULATIONS ===
+let transRunning = true, longRunning = true, cmpRunning = true;
+let transTime = 0, longTime = 0, cmpTime = 0;
+let animId;
+
+function toggleTransverse() { transRunning = !transRunning; document.getElementById('trans-toggle').textContent = transRunning?'إيقاف':'تشغيل'; }
+function toggleLongitudinal() { longRunning = !longRunning; document.getElementById('long-toggle').textContent = longRunning?'إيقاف':'تشغيل'; }
+function toggleCompare() { cmpRunning = !cmpRunning; document.getElementById('cmp-toggle').textContent = cmpRunning?'إيقاف':'تشغيل'; }
+
+function drawTransverseWave(canvasId, time, ampId, freqId, speedId) {
+  const cv = document.getElementById(canvasId);
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0,0,w,h);
+  
+  const amp = +(document.getElementById(ampId)?.value || 40);
+  const freq = +(document.getElementById(freqId)?.value || 2);
+  const speed = +(document.getElementById(speedId)?.value || 3);
+  const cy = h/2;
+
+  // Equilibrium line
+  ctx.setLineDash([4,4]); ctx.strokeStyle='#d1d5db'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(w,cy); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Wave
+  ctx.beginPath(); ctx.strokeStyle='#0891b2'; ctx.lineWidth=3;
+  for(let x=0;x<w;x++) {
+    const y = cy + amp * Math.sin((x*freq*0.02) - time*speed*0.05);
+    x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+
+  // Particles
+  for(let px=30;px<w;px+=60) {
+    const py = cy + amp * Math.sin((px*freq*0.02) - time*speed*0.05);
+    ctx.beginPath(); ctx.arc(px,py,5,0,Math.PI*2); ctx.fillStyle='#0e7490'; ctx.fill();
+    // vertical arrow
+    ctx.beginPath(); ctx.strokeStyle='#dc2626'; ctx.lineWidth=1.5;
+    ctx.moveTo(px,cy-amp-10); ctx.lineTo(px,cy+amp+10); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px-3,cy-amp-5); ctx.lineTo(px,cy-amp-10); ctx.lineTo(px+3,cy-amp-5); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px-3,cy+amp+5); ctx.lineTo(px,cy+amp+10); ctx.lineTo(px+3,cy+amp+5); ctx.stroke();
+  }
+
+  // Propagation arrow
+  ctx.fillStyle='#059669'; ctx.font='bold 12px Noto Kufi Arabic';
+  ctx.fillText('← اتجاه الانتشار',w-140,20);
+  ctx.fillStyle='#dc2626';
+  ctx.fillText('↕ اتجاه الاهتزاز',10,20);
+}
+
+function drawLongitudinalWave(canvasId, time, ampId, freqId, speedId) {
+  const cv = document.getElementById(canvasId);
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0,0,w,h);
+  
+  const amp = +(document.getElementById(ampId)?.value || 30);
+  const freq = +(document.getElementById(freqId)?.value || 2);
+  const speed = +(document.getElementById(speedId)?.value || 3);
+  const cy = h/2;
+  const numDots = 40;
+  const spacing = w / numDots;
+
+  // Draw coils/dots
+  for(let i=0;i<numDots;i++) {
+    const baseX = i * spacing + spacing/2;
+    const displacement = amp * Math.sin((i*freq*0.3) - time*speed*0.05);
+    const x = baseX + displacement;
+    const density = Math.cos((i*freq*0.3) - time*speed*0.05);
+    
+    // Draw as vertical lines (spring coils)
+    ctx.beginPath();
+    ctx.strokeStyle = density > 0.3 ? '#dc2626' : density < -0.3 ? '#3b82f6' : '#6b7280';
+    ctx.lineWidth = density > 0.3 ? 3 : 2;
+    ctx.moveTo(x, cy-25); ctx.lineTo(x, cy+25);
+    ctx.stroke();
+    
+    ctx.beginPath(); ctx.arc(x, cy, 4, 0, Math.PI*2);
+    ctx.fillStyle = density > 0.3 ? '#dc2626' : density < -0.3 ? '#3b82f6' : '#6b7280';
+    ctx.fill();
+  }
+
+  // Labels
+  ctx.fillStyle='#dc2626'; ctx.font='bold 11px Noto Kufi Arabic';
+  ctx.fillText('تضاغط',w/4,h-15);
+  ctx.fillStyle='#3b82f6';
+  ctx.fillText('تخلخل',w*3/4-30,h-15);
+  ctx.fillStyle='#059669';
+  ctx.fillText('← اتجاه الانتشار',w-140,20);
+  ctx.fillStyle='#dc2626';
+  ctx.fillText('↔ اتجاه الاهتزاز',10,20);
+}
+
+function updateMeasurements(section) {
+  if(section==='transverse') {
+    document.getElementById('meas-type').textContent='مستعرضة';
+    document.getElementById('meas-freq').textContent=document.getElementById('trans-freq').value;
+    document.getElementById('meas-amp').textContent=document.getElementById('trans-amp').value;
+    document.getElementById('meas-wl').textContent=Math.round(600/+document.getElementById('trans-freq').value);
+    document.getElementById('meas-speed').textContent=document.getElementById('trans-speed').value;
+  } else if(section==='longitudinal') {
+    document.getElementById('meas-type').textContent='طولية';
+    document.getElementById('meas-freq').textContent=document.getElementById('long-freq').value;
+    document.getElementById('meas-amp').textContent=document.getElementById('long-amp').value;
+    document.getElementById('meas-wl').textContent=Math.round(600/+document.getElementById('long-freq').value);
+    document.getElementById('meas-speed').textContent=document.getElementById('long-speed').value;
+  }
+}
+
+function animate() {
+  if(transRunning) transTime++;
+  if(longRunning) longTime++;
+  if(cmpRunning) cmpTime++;
+
+  const sec = document.querySelector('[id^="sec-"]:not(.hidden)');
+  if(sec) {
+    const id = sec.id.replace('sec-','');
+    if(id==='transverse') { drawTransverseWave('trans-canvas',transTime,'trans-amp','trans-freq','trans-speed'); updateMeasurements('transverse'); }
+    if(id==='longitudinal') { drawLongitudinalWave('long-canvas',longTime,'long-amp','long-freq','long-speed'); updateMeasurements('longitudinal'); }
+    if(id==='compare') {
+      drawTransverseWave('cmp-trans',cmpTime,'trans-amp','trans-freq','trans-speed');
+      drawLongitudinalWave('cmp-long',cmpTime,'long-amp','long-freq','long-speed');
+    }
+    if(id==='intro') drawIntroAnimations();
+    if(id==='science') drawEnergyAnim();
+  }
+  animId = requestAnimationFrame(animate);
+}
+
+// === INTRO ANIMATIONS ===
+let introTime = 0;
+function drawIntroAnimations() {
+  introTime++;
+  // Water
+  const cv1 = document.getElementById('intro-water');
+  const ctx1 = cv1.getContext('2d');
+  ctx1.clearRect(0,0,250,150);
+  ctx1.fillStyle='#cffafe'; ctx1.fillRect(0,60,250,90);
+  ctx1.strokeStyle='#0891b2'; ctx1.lineWidth=2; ctx1.beginPath();
+  for(let x=0;x<250;x++) ctx1.lineTo(x, 60+10*Math.sin(x*0.04+introTime*0.03));
+  ctx1.stroke();
+  // circle ripple
+  const r = (introTime%100)*1.5;
+  ctx1.beginPath(); ctx1.arc(125,100,r,0,Math.PI*2); ctx1.strokeStyle='rgba(8,145,178,'+Math.max(0,1-r/100)+')'; ctx1.stroke();
+
+  // Rope
+  const cv2 = document.getElementById('intro-rope');
+  const ctx2 = cv2.getContext('2d');
+  ctx2.clearRect(0,0,250,150);
+  ctx2.beginPath(); ctx2.strokeStyle='#92400e'; ctx2.lineWidth=4;
+  for(let x=0;x<250;x++) ctx2.lineTo(x, 75+30*Math.sin(x*0.04-introTime*0.05)*Math.exp(-x*0.003));
+  ctx2.stroke();
+
+  // Sound
+  const cv3 = document.getElementById('intro-sound');
+  const ctx3 = cv3.getContext('2d');
+  ctx3.clearRect(0,0,250,150);
+  ctx3.fillStyle='#6b7280'; ctx3.fillRect(10,55,30,40); // speaker
+  for(let i=1;i<=4;i++) {
+    const radius = i*25 + (introTime%60)*0.5;
+    ctx3.beginPath(); ctx3.arc(40,75,radius,-.5,.5); ctx3.strokeStyle='rgba(14,116,144,'+Math.max(0,1-i*0.25)+')'; ctx3.lineWidth=2; ctx3.stroke();
+  }
+}
+
+// === ENERGY ANIMATION ===
+function drawEnergyAnim() {
+  const cv = document.getElementById('energy-canvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,600,120);
+  // Show particles passing energy
+  for(let i=0;i<20;i++) {
+    const baseX = i*30+15;
+    const phase = (i*0.5 - introTime*0.04);
+    const dy = 20*Math.sin(phase);
+    ctx.beginPath(); ctx.arc(baseX, 60+dy, 6, 0, Math.PI*2);
+    ctx.fillStyle = Math.abs(Math.sin(phase))>0.7?'#f59e0b':'#0e7490'; ctx.fill();
+    // small arrow showing oscillation
+    ctx.beginPath(); ctx.strokeStyle='#9ca3af'; ctx.lineWidth=1;
+    ctx.moveTo(baseX,45); ctx.lineTo(baseX,75); ctx.stroke();
+  }
+  ctx.fillStyle='#059669'; ctx.font='11px Noto Kufi Arabic';
+  ctx.fillText('← انتقال الطاقة',450,15);
+  ctx.fillStyle='#6b7280';
+  ctx.fillText('الجزيئات تهتز في مكانها ولا تنتقل مع الموجة',100,110);
+}
+
+// === APPLICATIONS ===
+function renderApps() {
+  const transApps = [
+    {title:'أمواج سطح الماء',desc:'تتحرك جزيئات الماء لأعلى ولأسفل بينما تنتشر الموجة أفقياً'},
+    {title:'موجات الحبال',desc:'عند تحريك طرف حبل لأعلى ولأسفل تنشأ موجة مستعرضة'},
+    {title:'الموجات الكهرومغناطيسية',desc:'الضوء والراديو موجات مستعرضة تنتشر بدون وسط'},
+  ];
+  const longApps = [
+    {title:'الصوت',desc:'ينتشر الصوت كموجات ضغط طولية في الهواء'},
+    {title:'الموجات الزلزالية P',desc:'أسرع الموجات الزلزالية وتنتشر بالتضاغط والتخلخل'},
+    {title:'اهتزازات النوابض',desc:'دفع وسحب نابض ينشئ موجة طولية'},
+  ];
+  document.getElementById('apps-trans-list').innerHTML = transApps.map(a=>`<div class="bg-white rounded-lg p-4 shadow-sm border border-cyan-100"><h4 class="font-bold text-cyan-700">${a.title}</h4><p class="text-sm text-gray-600 mt-1">${a.desc}</p></div>`).join('');
+  document.getElementById('apps-long-list').innerHTML = longApps.map(a=>`<div class="bg-white rounded-lg p-4 shadow-sm border border-teal-100"><h4 class="font-bold text-teal-700">${a.title}</h4><p class="text-sm text-gray-600 mt-1">${a.desc}</p></div>`).join('');
+}
+
+// === QUIZ ===
+const quizQuestions = [
+  {q:'في الموجة المستعرضة، اتجاه اهتزاز الجزيئات:', type:'mc', opts:['موازٍ لاتجاه الانتشار','عمودي على اتجاه الانتشار','عشوائي','دائري'], ans:1},
+  {q:'الصوت ينتشر كموجة طولية', type:'tf', ans:true},
+  {q:'التضاغط يوجد في:', type:'mc', opts:['الموجة المستعرضة فقط','الموجة الطولية فقط','كلتا الموجتين','لا يوجد في أي منهما'], ans:1},
+  {q:'القمة والقاع من خصائص الموجة الطولية', type:'tf', ans:false},
+  {q:'الطول الموجي هو المسافة بين:', type:'mc', opts:['قمة وقاع','قمتين متتاليتين','مركز الموجة وطرفها','لا شيء مما سبق'], ans:1},
+  {q:'الموجات تنقل الطاقة دون نقل المادة', type:'tf', ans:true},
+  {q:'السعة هي:', type:'mc', opts:['سرعة الموجة','أقصى إزاحة عن الاتزان','عدد الموجات في الثانية','طول الموجة'], ans:1},
+  {q:'الموجات الكهرومغناطيسية موجات طولية', type:'tf', ans:false},
+  {q:'التخلخل هو منطقة:', type:'mc', opts:['تقارب الجزيئات','تباعد الجزيئات','سكون الجزيئات','اختفاء الجزيئات'], ans:1},
+  {q:'في الموجة الطولية الجزيئات تهتز موازية لاتجاه الانتشار', type:'tf', ans:true},
+];
+let quizIndex=0, quizScore=0;
+
+function renderQuestion() {
+  const q = quizQuestions[quizIndex];
+  const container = document.getElementById('quiz-container');
+  document.getElementById('q-num').textContent = quizIndex+1;
+  document.getElementById('quiz-next').classList.add('hidden');
+  let html = `<p class="text-lg font-bold mb-4 text-gray-800">${q.q}</p>`;
+  if(q.type==='mc') {
+    html += q.opts.map((o,i)=>`<button onclick="answerQuiz(${i})" class="quiz-opt block w-full text-right p-3 mb-2 bg-cyan-50 hover:bg-cyan-100 rounded-lg transition border border-cyan-200 text-gray-700">${o}</button>`).join('');
+  } else {
+    html += `<div class="flex gap-3"><button onclick="answerQuiz(true)" class="quiz-opt flex-1 p-3 bg-green-50 hover:bg-green-100 border border-green-200 rounded-lg font-bold text-green-700">صح ✓</button><button onclick="answerQuiz(false)" class="quiz-opt flex-1 p-3 bg-red-50 hover:bg-red-100 border border-red-200 rounded-lg font-bold text-red-700">خطأ ✗</button></div>`;
+  }
+  container.innerHTML = html;
+}
+
+function answerQuiz(answer) {
+  const q = quizQuestions[quizIndex];
+  const correct = answer === q.ans;
+  if(correct) quizScore++;
+  document.getElementById('q-score').textContent = quizScore;
+  document.querySelectorAll('.quiz-opt').forEach(b=>{b.disabled=true;b.classList.add('opacity-50','cursor-not-allowed')});
+  const container = document.getElementById('quiz-container');
+  container.innerHTML += `<div class="mt-3 p-3 rounded-lg ${correct?'bg-green-50 border border-green-200':'bg-red-50 border border-red-200'}"><p class="font-bold ${correct?'text-green-600':'text-red-600'}">${correct?'إجابة صحيحة! 🎉':'إجابة خاطئة ✗'}</p></div>`;
+  if(quizIndex < quizQuestions.length-1) document.getElementById('quiz-next').classList.remove('hidden');
+  else {
+    document.getElementById('quiz-final').classList.remove('hidden');
+    document.getElementById('quiz-final').innerHTML = `<p class="text-2xl font-bold text-cyan-700 mb-2">انتهى الاختبار!</p><p class="text-lg">حصلت على <span class="text-amber-600 font-bold">${quizScore}</span> من 10</p><p class="mt-2 text-sm text-gray-500">${quizScore>=8?'ممتاز! 🌟':quizScore>=5?'جيد! 📚':'راجع الدرس وأعد المحاولة 💪'}</p><button onclick="resetQuiz()" class="mt-3 px-4 py-2 bg-cyan-600 text-white rounded-lg font-bold">إعادة</button>`;
+  }
+}
+function nextQuestion() { quizIndex++; renderQuestion(); }
+function resetQuiz() { quizIndex=0;quizScore=0;document.getElementById('q-score').textContent=0;document.getElementById('quiz-final').classList.add('hidden');renderQuestion(); }
+
+// === INIT ===
+renderConcepts();
+renderApps();
+renderQuestion();
+animate();
+lucide.createIcons();
+</script>
+</body>
+</html>

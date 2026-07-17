@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="../../images/favicon.png">
+<title>انكسار الضوء — مختبر تفاعلي | SKISince</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { font-family: 'Tajawal', sans-serif; }
+.font-display { font-family: 'Noto Kufi Arabic', sans-serif; }
+html, body { height: 100%; margin: 0; }
+.app-wrapper { height: 100%; overflow-y: auto; overflow-x: hidden; }
+body { background:#f8fafc; }
+ 
+.spectrum-rule {
+height: 3px;
+border-radius: 999px;
+background: linear-gradient(90deg,#7c83fd,#4cc9f0,#06d6a0,#ffd166,#ff8c42,#ef476f);
+}
+.spectrum-text {
+background: linear-gradient(90deg,#7c83fd,#4cc9f0,#06d6a0,#ffd166,#ff8c42,#ef476f);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+}
+ 
+.panel { background:#ffffff; border:1px solid rgba(124,131,253,0.18); }
+.panel2 { background:#f1f5f9; }
+ 
+.nav-btn { transition: all .25s; }
+.nav-btn.active { background:#ffd166; color:#0b0f1a; box-shadow:0 0 18px rgba(255,209,102,.45); }
+ 
+.fade-in { animation: fadeIn .5s ease-out; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+ 
+input[type=range] { direction: ltr; accent-color:#ffd166; }
+ 
+.concept-card { transition: transform .25s, box-shadow .25s, border-color .25s; }
+.concept-card:hover { transform: translateY(-4px); box-shadow:0 14px 28px rgba(0,0,0,.35); border-color: rgba(255,209,102,.5); }
+ 
+.ray-flow { stroke-dasharray: 3 7; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -20; } }
+ 
+.glow-dot { filter: drop-shadow(0 0 6px rgba(255,209,102,.9)); }
+ 
+.bend-pencil { transition: all .6s ease; }
+ 
+.pulse-soft { animation: pulseSoft 2.6s ease-in-out infinite; }
+@keyframes pulseSoft { 0%,100%{opacity:.55} 50%{opacity:1} }
+ 
+.drag-handle { cursor: grab; touch-action:none; }
+.drag-handle:active { cursor: grabbing; }
+ 
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-thumb { background:#2a3550; border-radius:4px; }
+</style>
+</head>
+<body class="h-full text-slate-200">
+<div class="app-wrapper w-full" id="app">
+ 
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-white/10 px-4 py-3">
+<div class="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-3">
+<h1 class="font-display text-lg font-extrabold text-slate-100">
+انكسار <span class="spectrum-text">الضوء</span>
+</h1>
+<div class="flex flex-wrap gap-1.5 text-xs font-bold">
+<button onclick="showSection('intro')" class="nav-btn active px-3 py-1.5 rounded-full bg-white/5" data-nav="intro">المقدمة</button>
+<button onclick="showSection('concepts')" class="nav-btn px-3 py-1.5 rounded-full bg-white/5" data-nav="concepts">المفاهيم</button>
+<button onclick="showSection('lab')" class="nav-btn px-3 py-1.5 rounded-full bg-white/5" data-nav="lab">المختبر</button>
+<button onclick="showSection('theory')" class="nav-btn px-3 py-1.5 rounded-full bg-white/5" data-nav="theory">قانون سنيل</button>
+<button onclick="showSection('apps')" class="nav-btn px-3 py-1.5 rounded-full bg-white/5" data-nav="apps">التطبيقات</button>
+<button onclick="showSection('challenge')" class="nav-btn px-3 py-1.5 rounded-full bg-white/5" data-nav="challenge">التحدي</button>
+<button onclick="showSection('quiz')" class="nav-btn px-3 py-1.5 rounded-full bg-white/5" data-nav="quiz">الاختبار</button>
+<button onclick="showSection('summary')" class="nav-btn px-3 py-1.5 rounded-full bg-white/5" data-nav="summary">الملخص</button>
+</div>
+</div>
+</nav>
+ 
+<main class="max-w-6xl mx-auto px-4 py-7">
+ 
+<!-- ===================== 1. INTRO ===================== -->
+<section id="sec-intro" class="fade-in">
+<div class="text-center mb-8">
+<p class="font-display text-xs tracking-widest text-cyan-300/80 mb-2">درس فيزياء تفاعلي</p>
+<h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-100 mb-3">
+انكسار <span class="spectrum-text">الضوء</span> عند انتقاله بين الأوساط
+</h2>
+<div class="spectrum-rule w-28 mx-auto mb-5"></div>
+<p class="text-base text-gray-500 max-w-2xl mx-auto mb-6 leading-relaxed">
+حين يعبر الضوء من وسط شفاف إلى آخر — كالانتقال من الهواء إلى الماء — فإن مساره ينحرف عند السطح الفاصل بينهما.
+هذا الانحراف هو <span class="text-amber-300 font-bold">الانكسار</span>، وهو سبب كل شيء من بريق الماس إلى قوس قزح.
+</p>
+<div class="bg-gradient-to-l from-amber-500/15 to-violet-500/15 border border-amber-400/30 rounded-2xl p-5 max-w-xl mx-auto">
+<p class="text-lg font-bold text-amber-200">🤔 لماذا يبدو القلم منكسراً عند غمسه في كوب ماء؟</p>
+</div>
+</div>
+ 
+<!-- side-by-side demo: straight vs bent -->
+<div class="flex justify-center gap-6 flex-wrap">
+<div class="text-center">
+<div class="font-display text-sm text-gray-500 mb-2">في الهواء فقط</div>
+<svg width="170" height="190" viewBox="0 0 170 190" class="mx-auto">
+<rect x="20" y="20" width="130" height="150" rx="6" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<line x1="40" y1="35" x2="120" y2="155" stroke="#ffd166" stroke-width="4" stroke-linecap="round" class="ray-flow glow-dot"/>
+<circle cx="40" cy="35" r="4" fill="#ffd166"/>
+</svg>
+<p class="text-xs text-emerald-400 font-bold mt-1">🟢 مسار مستقيم تماماً</p>
+</div>
+<div class="text-center">
+<div class="font-display text-sm text-gray-500 mb-2">عند دخول الماء</div>
+<svg width="170" height="190" viewBox="0 0 170 190" class="mx-auto">
+<rect x="20" y="20" width="130" height="150" rx="6" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<rect x="22" y="95" width="126" height="73" fill="#1e6fa8" opacity="0.45"/>
+<line x1="20" y1="95" x2="150" y2="95" stroke="rgba(255,255,255,.5)" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="51" y1="46" x2="85" y2="95" stroke="#ffd166" stroke-width="4" stroke-linecap="round" class="ray-flow glow-dot"/>
+<line x1="85" y1="95" x2="111" y2="149" stroke="#ffd166" stroke-width="4" stroke-linecap="round" class="ray-flow glow-dot"/>
+<circle cx="51" cy="46" r="4" fill="#ffd166"/>
+<circle cx="85" cy="95" r="3" fill="#fff"/>
+</svg>
+<p class="text-xs text-cyan-300 font-bold mt-1">🔵 ينحني عند السطح الفاصل</p>
+</div>
+</div>
+<p class="text-center text-sm text-slate-500 mt-6">انتقل إلى <span class="text-amber-300 font-bold">المختبر</span> لتجرّب الانكسار بنفسك وتشاهد التأثير لحظة بلحظة 👇</p>
+</section>
+ 
+<!-- ===================== 2. CONCEPTS ===================== -->
+<section id="sec-concepts" class="fade-in hidden">
+<h2 class="font-display text-2xl font-bold text-slate-100 mb-1 text-center">المفاهيم الأساسية</h2>
+<div class="spectrum-rule w-20 mx-auto mb-4"></div>
+<p class="text-slate-500 text-center mb-6 text-sm">اضغط على أي بطاقة لمعرفة المزيد</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="concepts-grid"></div>
+ 
+<div id="concept-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" onclick="this.classList.add('hidden')">
+<div class="panel bg-white rounded-2xl p-6 max-w-md w-full" onclick="event.stopPropagation()">
+<h3 id="modal-title" class="font-display text-xl font-bold text-amber-300 mb-3"></h3>
+<p id="modal-def" class="text-gray-700 mb-3 leading-relaxed"></p>
+<p id="modal-example" class="text-sm text-cyan-300 mb-4"></p>
+<button onclick="document.getElementById('concept-modal').classList.add('hidden')" class="w-full py-2 bg-amber-400 text-slate-900 rounded-lg font-bold">إغلاق</button>
+</div>
+</div>
+</section>
+ 
+<!-- ===================== 3. LAB ===================== -->
+<section id="sec-lab" class="fade-in hidden">
+<h2 class="font-display text-2xl font-bold text-slate-100 mb-1 text-center">المختبر التفاعلي</h2>
+<div class="spectrum-rule w-20 mx-auto mb-4"></div>
+<p class="text-slate-500 text-center mb-5 text-sm">اسحب النقطة الذهبية أو حرّك الشريط لتغيير زاوية السقوط — وغيّر الوسطين لترى كيف ينحني الشعاع</p>
+ 
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+ 
+<!-- diagram -->
+<div class="lg:col-span-2 panel rounded-2xl p-3 sm:p-4">
+<svg id="lab-svg" viewBox="0 0 440 300" class="w-full h-auto select-none" style="max-height:420px">
+<defs>
+<linearGradient id="grad-air" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#0b0f1a"/><stop offset="100%" stop-color="#161f33"/>
+</linearGradient>
+<linearGradient id="grad-water" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#1b5e8c"/><stop offset="100%" stop-color="#0d3a5c"/>
+</linearGradient>
+<linearGradient id="grad-oil" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#8a5a1e"/><stop offset="100%" stop-color="#5c3a10"/>
+</linearGradient>
+<linearGradient id="grad-glass" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#3f5d77"/><stop offset="100%" stop-color="#22364a"/>
+</linearGradient>
+<linearGradient id="grad-ice" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#9fd3ea"/><stop offset="100%" stop-color="#5f93ab"/>
+</linearGradient>
+<linearGradient id="grad-diamond" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#e7edf5"/><stop offset="100%" stop-color="#a9bbcf"/>
+</linearGradient>
+</defs>
+ 
+<rect id="rect-top" x="0" y="0" width="440" height="140" fill="url(#grad-air)"/>
+<rect id="rect-bottom" x="0" y="140" width="440" height="160" fill="url(#grad-water)"/>
+<line x1="0" y1="140" x2="440" y2="140" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+ 
+<text id="label-m1" x="14" y="22" font-size="13" font-weight="700" fill="#cbd5e1"></text>
+<text id="label-m2" x="14" y="288" font-size="13" font-weight="700" fill="#e2e8f0"></text>
+<text x="224" y="32" font-size="11" fill="rgba(255,255,255,.45)">الناظم</text>
+ 
+<line x1="220" y1="20" x2="220" y2="280" stroke="rgba(255,255,255,.4)" stroke-width="1.5" stroke-dasharray="5 5"/>
+ 
+<path id="arc1" fill="none" stroke="#7c83fd" stroke-width="2"/>
+<path id="arc2" fill="none" stroke="#06d6a0" stroke-width="2"/>
+<text id="arc1-label" font-size="13" font-weight="800" fill="#a5b4fc" text-anchor="middle"></text>
+<text id="arc2-label" font-size="13" font-weight="800" fill="#5eead4" text-anchor="middle"></text>
+ 
+<line id="ray-incident" stroke="#ffd166" stroke-width="4" stroke-linecap="round" class="ray-flow glow-dot"/>
+<line id="ray-out" stroke="#ffd166" stroke-width="4" stroke-linecap="round" class="ray-flow glow-dot"/>
+ 
+<circle cx="220" cy="140" r="3.5" fill="#fff"/>
+<circle id="drag-handle" class="drag-handle glow-dot" r="9" fill="#ffd166" stroke="#0b0f1a" stroke-width="2"/>
+</svg>
+<p id="tir-note" class="hidden text-center text-xs text-rose-300 font-bold mt-2">⚠️ انعكاس كلي داخلي — تجاوزت زاوية السقوط الزاوية الحرجة، فلم يخترق الضوء السطح الفاصل</p>
+</div>
+ 
+<!-- controls -->
+<div class="panel bg-white rounded-2xl p-4">
+<h3 class="font-display font-bold text-amber-300 mb-3">لوحة التحكم</h3>
+<div class="space-y-4">
+<div>
+<label class="text-sm text-gray-500 flex justify-between">
+<span>زاوية السقوط θ₁</span>
+<span id="angle-val" class="text-white font-bold">40°</span>
+</label>
+<input type="range" id="angle" min="0" max="89" value="40" class="w-full" oninput="renderLab()">
+</div>
+<div class="grid grid-cols-2 gap-2 items-end">
+<div>
+<label class="text-xs text-gray-500">الوسط الأول (فوق)</label>
+<select id="medium1" class="w-full mt-1 bg-slate-50 border border-white/10 rounded p-2 text-white text-sm" onchange="renderLab()"></select>
+</div>
+<div>
+<label class="text-xs text-gray-500">الوسط الثاني (تحت)</label>
+<select id="medium2" class="w-full mt-1 bg-slate-50 border border-white/10 rounded p-2 text-white text-sm" onchange="renderLab()"></select>
+</div>
+</div>
+<button onclick="swapMedia()" class="w-full text-xs py-1.5 bg-white/5 hover:bg-white/10 rounded-lg border border-white/10 transition">↔️ تبديل الوسطين</button>
+</div>
+ 
+<div class="mt-4 pt-4 border-t border-white/10">
+<h4 class="font-display font-bold text-sm text-cyan-300 mb-2">القراءات الحية</h4>
+<div class="space-y-1 text-sm">
+<p class="text-gray-500">n₁ : <span id="calc-n1" class="text-white font-bold">1.00</span></p>
+<p class="text-gray-500">n₂ : <span id="calc-n2" class="text-white font-bold">1.33</span></p>
+<p class="text-gray-500">زاوية السقوط θ₁ : <span id="calc-t1" class="text-white font-bold">40°</span></p>
+<p class="text-gray-500">زاوية الانكسار θ₂ : <span id="calc-t2" class="text-white font-bold">29°</span></p>
+<p class="text-gray-500">الزاوية الحرجة : <span id="calc-crit" class="text-slate-500 font-bold">—</span></p>
+<p class="text-gray-500">الحالة : <span id="calc-state" class="text-emerald-400 font-bold">—</span></p>
+</div>
+<p id="calc-reason" class="text-xs text-amber-300/90 mt-2 leading-relaxed"></p>
+</div>
+</div>
+</div>
+</section>
+ 
+<!-- ===================== 4. THEORY / SNELL ===================== -->
+<section id="sec-theory" class="fade-in hidden">
+<h2 class="font-display text-2xl font-bold text-slate-100 mb-1 text-center">قانون سنيل</h2>
+<div class="spectrum-rule w-20 mx-auto mb-4"></div>
+ 
+<div class="max-w-2xl mx-auto">
+<div class="panel bg-white rounded-2xl p-6 mb-6">
+<p class="text-lg text-center mb-4">العلاقة بين زاويتي السقوط والانكسار ومعاملي انكسار الوسطين تُعطى بالقانون:</p>
+<div class="text-center text-2xl sm:text-3xl font-extrabold text-amber-300 mb-4" style="direction:ltr">
+n<sub>1</sub> · sin θ<sub>1</sub> = n<sub>2</sub> · sin θ<sub>2</sub>
+</div>
+<div class="text-sm text-gray-500 text-center space-y-1">
+<p>n₁, n₂ : معاملا انكسار الوسط الأول والثاني</p>
+<p>θ₁ : زاوية السقوط — θ₂ : زاوية الانكسار (تُقاسان من الناظم)</p>
+</div>
+</div>
+ 
+<div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-sm">
+<div class="bg-emerald-900/20 border border-emerald-500/30 rounded-xl p-3">
+<p class="font-bold text-emerald-400">ينكسر نحو الناظم</p>
+<p class="text-gray-500 mt-1" style="direction:ltr">θ₂ &lt; θ₁</p>
+<p class="text-xs text-slate-500 mt-1">عند الدخول لوسط أكثف ضوئياً (n₂ &gt; n₁)</p>
+</div>
+<div class="bg-yellow-900/20 border border-yellow-500/30 rounded-xl p-3">
+<p class="font-bold text-yellow-400">بلا انكسار</p>
+<p class="text-gray-500 mt-1" style="direction:ltr">θ₂ = θ₁</p>
+<p class="text-xs text-slate-500 mt-1">عندما يتساوى معاملا الانكسار (n₁ = n₂)</p>
+</div>
+<div class="bg-rose-900/20 border border-rose-500/30 rounded-xl p-3">
+<p class="font-bold text-rose-400">يبتعد عن الناظم</p>
+<p class="text-gray-500 mt-1" style="direction:ltr">θ₂ &gt; θ₁</p>
+<p class="text-xs text-slate-500 mt-1">عند الدخول لوسط أقل كثافة ضوئية (n₂ &lt; n₁) — وقد يحدث انعكاس كلي داخلي</p>
+</div>
+</div>
+ 
+<div class="panel bg-white rounded-2xl p-5 mt-6">
+<h3 class="font-display font-bold text-cyan-300 mb-2">الزاوية الحرجة والانعكاس الكلي الداخلي</h3>
+<p class="text-sm text-gray-700 leading-relaxed">عند انتقال الضوء من وسط أكثف ضوئياً إلى وسط أقل كثافة، توجد زاوية سقوط معيّنة تجعل زاوية الانكسار تساوي 90° بالضبط — تُسمى <span class="text-amber-300 font-bold">الزاوية الحرجة θc</span>، وتُحسب من: <span class="text-amber-300" style="direction:ltr">sin θc = n₂ / n₁</span>. أي زاوية سقوط أكبر منها تجعل الضوء ينعكس بالكامل داخل الوسط الأول بدل أن ينكسر.</p>
+</div>
+</div>
+</section>
+ 
+<!-- ===================== 5. APPLICATIONS ===================== -->
+<section id="sec-apps" class="fade-in hidden">
+<h2 class="font-display text-2xl font-bold text-slate-100 mb-1 text-center">تطبيقات حياتية</h2>
+<div class="spectrum-rule w-20 mx-auto mb-6"></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="apps-grid"></div>
+</section>
+ 
+<!-- ===================== 6. CHALLENGE ===================== -->
+<section id="sec-challenge" class="fade-in hidden">
+<h2 class="font-display text-2xl font-bold text-slate-100 mb-1 text-center">تحدي: اضبط الانكسار!</h2>
+<div class="spectrum-rule w-20 mx-auto mb-4"></div>
+<p class="text-center text-slate-500 mb-6 text-sm">عدّل الزاوية والوسطين حتى تحقق الهدف المطلوب</p>
+<div class="max-w-md mx-auto panel rounded-2xl p-6">
+<div class="text-center mb-4"><span class="text-3xl font-bold text-amber-300" id="challenge-score">0</span><span class="text-gray-500"> نقطة</span></div>
+<div id="challenge-target" class="text-center mb-4 p-3 bg-white/5 rounded-lg"></div>
+<div class="space-y-3">
+<div>
+<label class="text-sm text-gray-500 flex justify-between"><span>زاوية السقوط</span><span id="ch-angle-val">40°</span></label>
+<input type="range" id="ch-angle" min="0" max="89" value="40" class="w-full" oninput="updateChallenge()">
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="text-xs text-gray-500">الوسط الأول</label>
+<select id="ch-medium1" class="w-full mt-1 bg-slate-50 border border-white/10 rounded p-2 text-white text-sm" onchange="updateChallenge()"></select>
+</div>
+<div>
+<label class="text-xs text-gray-500">الوسط الثاني</label>
+<select id="ch-medium2" class="w-full mt-1 bg-slate-50 border border-white/10 rounded p-2 text-white text-sm" onchange="updateChallenge()"></select>
+</div>
+</div>
+</div>
+<div id="challenge-result" class="mt-4 text-center p-3 rounded-lg min-h-[48px]"></div>
+<button onclick="newChallenge()" class="w-full mt-2 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-lg font-bold transition">تحدي جديد</button>
+</div>
+</section>
+ 
+<!-- ===================== 7. QUIZ ===================== -->
+<section id="sec-quiz" class="fade-in hidden">
+<h2 class="font-display text-2xl font-bold text-slate-100 mb-1 text-center">اختبار تفاعلي</h2>
+<div class="spectrum-rule w-20 mx-auto mb-4"></div>
+<div class="max-w-2xl mx-auto">
+<div class="flex justify-between items-center mb-4 text-sm">
+<span class="text-gray-500">السؤال <span id="q-num">1</span>/10</span>
+<span class="text-amber-300 font-bold">النتيجة: <span id="q-score">0</span>/10</span>
+</div>
+<div id="quiz-container" class="panel bg-white rounded-2xl p-6"></div>
+<button id="quiz-next" onclick="nextQuestion()" class="hidden w-full mt-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 rounded-lg font-bold transition">السؤال التالي</button>
+<div id="quiz-final" class="hidden mt-4 text-center p-6 panel rounded-2xl"></div>
+</div>
+</section>
+ 
+<!-- ===================== 8. SUMMARY ===================== -->
+<section id="sec-summary" class="fade-in hidden">
+<h2 class="font-display text-2xl font-bold text-slate-100 mb-1 text-center">ملخص الدرس</h2>
+<div class="spectrum-rule w-20 mx-auto mb-6"></div>
+<div class="max-w-3xl mx-auto">
+<div class="panel bg-white rounded-2xl p-6">
+<div class="text-center mb-6">
+<div class="inline-block bg-amber-400 text-slate-900 rounded-full px-6 py-3 font-display font-bold text-lg">انكسار الضوء</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+<div class="bg-white/5 rounded-lg p-4 text-center">
+<p class="font-bold text-amber-300 mb-1">قانون سنيل</p>
+<p class="text-sm text-gray-700" style="direction:ltr">n₁ sin θ₁ = n₂ sin θ₂</p>
+</div>
+<div class="bg-white/5 rounded-lg p-4 text-center">
+<p class="font-bold text-amber-300 mb-1">يعتمد على</p>
+<p class="text-sm text-gray-700">معاملي انكسار الوسطين وزاوية السقوط</p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="bg-emerald-900/15 border border-emerald-500/20 rounded-lg p-3 text-center">
+<p class="font-bold text-emerald-400 text-sm">نحو الناظم</p>
+<p class="text-xs text-gray-500">n₂ &gt; n₁</p>
+</div>
+<div class="bg-yellow-900/15 border border-yellow-500/20 rounded-lg p-3 text-center">
+<p class="font-bold text-yellow-400 text-sm">بلا انكسار</p>
+<p class="text-xs text-gray-500">n₂ = n₁</p>
+</div>
+<div class="bg-rose-900/15 border border-rose-500/20 rounded-lg p-3 text-center">
+<p class="font-bold text-rose-400 text-sm">عن الناظم / TIR</p>
+<p class="text-xs text-gray-500">n₂ &lt; n₁</p>
+</div>
+</div>
+<div class="mt-4 bg-white/5 rounded-lg p-4">
+<p class="font-bold text-cyan-300 mb-2 text-center">النقاط الرئيسية</p>
+<ul class="text-sm text-gray-700 space-y-2 list-disc pr-5">
+<li>الانكسار هو انحراف مسار الضوء عند عبوره سطحاً فاصلاً بين وسطين مختلفي الكثافة الضوئية</li>
+<li>الزوايا تُقاس دائماً من الناظم، لا من السطح الفاصل نفسه</li>
+<li>الدخول إلى وسط أكثف كثافة ضوئية يقرّب الشعاع من الناظم، والعكس يبعده عنه</li>
+<li>عند تجاوز الزاوية الحرجة (من وسط أكثف إلى أقل) يحدث انعكاس كلي داخلي بدل الانكسار</li>
+<li>اختلاف معامل الانكسار باختلاف لون الضوء هو سبب التشتت وظهور قوس قزح</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+ 
+</main>
+</div>
+
+<!-- Back to site -->
+<footer class="experiment-back-footer">
+    <a href="../../index.html">العودة للرئيسية</a>
+    <span style="margin: 0 8px;">•</span>
+    <a href="../../experiments.html">جميع التجارب</a>
+</footer>
+
+<style>
+.experiment-back-footer {
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+.experiment-back-footer a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 700;
+}
+.experiment-back-footer a:hover {
+    text-decoration: underline;
+}
+</style>
+
+<script>
+// ================= DATA =================
+const media = {
+air: {name:'هواء', n:1.00, grad:'url(#grad-air)'},
+water: {name:'ماء', n:1.33, grad:'url(#grad-water)'},
+oil: {name:'زيت', n:1.47, grad:'url(#grad-oil)'},
+glass: {name:'زجاج', n:1.50, grad:'url(#grad-glass)'},
+ice: {name:'جليد', n:1.31, grad:'url(#grad-ice)'},
+diamond: {name:'ماس', n:2.42, grad:'url(#grad-diamond)'},
+};
+const mediaOrder = ['air','water','oil','glass','ice','diamond'];
+ 
+const concepts = [
+{title:'الانكسار', icon:'🔀', def:'انحراف مسار الضوء عند انتقاله من وسط شفاف إلى آخر يختلف عنه في الكثافة الضوئية.', example:'انحناء مسار الضوء عند دخوله الماء قادماً من الهواء.'},
+{title:'الشعاع الساقط', icon:'↘️', def:'الشعاع الضوئي القادم نحو السطح الفاصل بين الوسطين، قبل وصوله إليه.', example:'شعاع الشمس المتجه نحو سطح بركة ماء.'},
+{title:'الشعاع المنكسر', icon:'↗️', def:'الشعاع الضوئي بعد انحرافه واستمراره داخل الوسط الثاني.', example:'مسار الضوء داخل الماء بعد عبوره السطح.'},
+{title:'الناظم', icon:'📏', def:'خط وهمي يُرسم عمودياً على السطح الفاصل عند نقطة السقوط، تُقاس بالنسبة إليه كل الزوايا.', example:'مرجع لقياس ميل الشعاعين الساقط والمنكسر.'},
+{title:'زاوية السقوط θ₁', icon:'📐', def:'الزاوية المحصورة بين الشعاع الساقط والناظم.', example:'كلما زادت هذه الزاوية كبُر انحراف الضوء عادة.'},
+{title:'زاوية الانكسار θ₂', icon:'📐', def:'الزاوية المحصورة بين الشعاع المنكسر والناظم.', example:'تُحسب من قانون سنيل بمعرفة θ₁ ومعاملي الانكسار.'},
+{title:'معامل الانكسار n', icon:'🔢', def:'رقم يصف مدى إبطاء وسط ما لسرعة الضوء مقارنة بسرعته في الفراغ. كلما زاد n زادت الكثافة الضوئية.', example:'n الماء ≈ 1.33، n الزجاج ≈ 1.50، n الماس ≈ 2.42.'},
+{title:'الكثافة الضوئية', icon:'🌫️', def:'خاصية للوسط الشفاف تحدد مقدار إبطائه لسرعة الضوء، ولا علاقة مباشرة لها بالكثافة المادية المعتادة.', example:'الماء أكثف ضوئياً من الهواء رغم اختلافه الكبير في الكتلة.'},
+{title:'قانون سنيل', icon:'⚖️', def:'العلاقة الرياضية التي تربط زاويتي السقوط والانكسار بمعاملي انكسار الوسطين.', example:'n₁ sin θ₁ = n₂ sin θ₂'},
+{title:'الزاوية الحرجة', icon:'🚧', def:'أصغر زاوية سقوط (من وسط أكثف ضوئياً إلى أقل) تجعل زاوية الانكسار تساوي 90°.', example:'عندها يسير الشعاع المنكسر محاذياً تماماً للسطح الفاصل.'},
+{title:'الانعكاس الكلي الداخلي', icon:'🪞', def:'انعكاس الشعاع بالكامل داخل الوسط الأول عند تجاوز زاوية السقوط للزاوية الحرجة، بدل أن ينكسر.', example:'المبدأ الذي تعمل بموجبه الألياف الضوئية.'},
+{title:'تشتت الضوء', icon:'🌈', def:'انقسام الضوء الأبيض إلى ألوان الطيف عند انكساره، بسبب اختلاف معامل الانكسار باختلاف لون الضوء.', example:'ظهور قوس قزح، وتفرّق الألوان داخل الموشور.'},
+];
+ 
+const applications = [
+{icon:'👓', title:'النظارات الطبية', desc:'عدسات تُصحح انكسار الضوء داخل العين لتتكوّن الصورة بوضوح على الشبكية.'},
+{icon:'📷', title:'عدسات الكاميرات', desc:'تستخدم انكسار الضوء عبر عدسات محدّبة لتجميع الأشعة وتكوين الصورة.'},
+{icon:'🧵', title:'الألياف الضوئية', desc:'تعتمد على الانعكاس الكلي الداخلي لنقل الضوء والبيانات لمسافات طويلة دون فقد يُذكر.'},
+{icon:'🌈', title:'قوس قزح', desc:'تشتّت ضوء الشمس داخل قطرات المطر إلى ألوان الطيف السبعة.'},
+{icon:'💎', title:'بريق الماس', desc:'معامل الانكسار العالي للماس يجعل الضوء ينعكس داخلياً عدة مرات قبل خروجه، فيمنحه لمعاناً مميزاً.'},
+{icon:'🏜️', title:'السراب', desc:'انكسار متدرّج للضوء بسبب اختلاف كثافة طبقات الهواء الساخن فوق الأسطح الحارة.'},
+];
+ 
+const quizQuestions = [
+{q:'ماذا يحدث لمسار الضوء عند انتقاله من الهواء إلى الماء بزاوية سقوط؟', type:'mc', opts:['ينعكس بالكامل','ينكسر عند السطح الفاصل','يتوقف عن الانتشار','لا يتغيّر مساره'], ans:1},
+{q:'معامل انكسار الماء أكبر من معامل انكسار الزجاج.', type:'tf', ans:false},
+{q:'قانون سنيل ينص على أن:', type:'mc', opts:['n₁θ₁ = n₂θ₂','n₁ sin θ₁ = n₂ sin θ₂','n₁ / θ₁ = n₂ / θ₂','sin θ₁ = sin θ₂'], ans:1},
+{q:'عند انتقال الضوء من وسط أقل كثافة ضوئية إلى وسط أكثف، ينكسر الشعاع:', type:'mc', opts:['مبتعداً عن الناظم','مقترباً من الناظم','موازياً للناظم','منعكساً كلياً'], ans:1},
+{q:'الانعكاس الكلي الداخلي يمكن أن يحدث فقط عند الانتقال من وسط أكثف ضوئياً إلى وسط أقل كثافة.', type:'tf', ans:true},
+{q:'الزاوية الحرجة هي زاوية السقوط التي تجعل زاوية الانكسار تساوي:', type:'mc', opts:['0°','45°','90°','180°'], ans:2},
+{q:'تعمل الألياف الضوئية بالاعتماد على مبدأ الانعكاس الكلي الداخلي.', type:'tf', ans:true},
+{q:'السبب الرئيسي لظهور قوس قزح هو:', type:'mc', opts:['انعكاس الضوء فقط','تشتت الضوء الأبيض إلى ألوانه داخل قطرات الماء','امتصاص الضوء','تبخّر الماء'], ans:1},
+{q:'كلما زاد معامل الانكسار لوسط ما، فإن سرعة الضوء داخله:', type:'mc', opts:['تزداد','تقلّ','تبقى ثابتة','تساوي سرعته في الفراغ'], ans:1},
+{q:'إذا تساوى معاملا انكسار الوسطين، فإن الشعاع يمر دون أي انكسار.', type:'tf', ans:true},
+];
+ 
+const challengeTargets = [
+{text:'اجعل الضوء ينكسر مقترباً من الناظم (الدخول إلى وسط أكثف ضوئياً)', check:(s)=> !s.tir && s.n2>s.n1 && s.theta1>2 && s.theta2<s.theta1-1},
+{text:'حقّق ظاهرة الانعكاس الكلي الداخلي (TIR)', check:(s)=> s.tir},
+{text:'اجعل زاوية الانكسار بين 40° و 50°', check:(s)=> !s.tir && s.theta2>=40 && s.theta2<=50},
+{text:'اجعل الشعاع يمر دون انكسار يُذكر (وسطان متقاربان جداً في n)', check:(s)=> Math.abs(s.n1-s.n2) < 0.03},
+];
+ 
+// ================= STATE =================
+let currentSection = 'intro';
+let challengeScore = 0;
+let challengeTarget = null;
+let challengeAchieved = false;
+let quizIndex = 0;
+let quizScore = 0;
+let dragging = false;
+ 
+// ================= NAV =================
+function showSection(id) {
+document.querySelectorAll('[id^="sec-"]').forEach(s => s.classList.add('hidden'));
+document.getElementById('sec-'+id).classList.remove('hidden');
+document.querySelectorAll('.nav-btn').forEach(b => {
+b.classList.remove('active');
+if (b.dataset.nav === id) b.classList.add('active');
+});
+currentSection = id;
+}
+ 
+// ================= CONCEPTS =================
+function renderConcepts() {
+document.getElementById('concepts-grid').innerHTML = concepts.map((c,i) => `
+<div class="concept-card panel rounded-xl p-4 cursor-pointer" onclick="showConcept(${i})">
+<div class="text-3xl mb-2">${c.icon}</div>
+<h3 class="font-display font-bold text-slate-100">${c.title}</h3>
+<p class="text-xs text-slate-500 mt-1">اضغط للتفاصيل</p>
+</div>
+`).join('');
+}
+function showConcept(i) {
+const c = concepts[i];
+document.getElementById('modal-title').textContent = c.icon + ' ' + c.title;
+document.getElementById('modal-def').textContent = c.def;
+document.getElementById('modal-example').textContent = '💡 مثال: ' + c.example;
+document.getElementById('concept-modal').classList.remove('hidden');
+}
+ 
+// ================= APPLICATIONS =================
+function renderApps() {
+document.getElementById('apps-grid').innerHTML = applications.map(a => `
+<div class="concept-card panel rounded-xl p-5">
+<div class="text-4xl mb-3">${a.icon}</div>
+<h3 class="font-display font-bold text-slate-100 mb-2">${a.title}</h3>
+<p class="text-sm text-gray-500">${a.desc}</p>
+</div>
+`).join('');
+}
+ 
+// ================= SELECT FILLERS =================
+function fillMediumSelect(sel, defaultKey) {
+sel.innerHTML = mediaOrder.map(k => `<option value="${k}" ${k===defaultKey?'selected':''}>${media[k].name} (n=${media[k].n.toFixed(2)})</option>`).join('');
+}
+ 
+// ================= PHYSICS =================
+function computeRefraction(n1, n2, theta1Deg) {
+const t1 = theta1Deg * Math.PI / 180;
+const ratio = (n1 / n2) * Math.sin(t1);
+if (ratio > 1) return { tir: true };
+const t2 = Math.asin(ratio);
+return { tir: false, theta2: t2 * 180 / Math.PI };
+}
+function criticalAngle(n1, n2) {
+if (n1 <= n2) return null;
+return Math.asin(n2 / n1) * 180 / Math.PI;
+}
+ 
+// bearing 0 = up, 90 = right, 180 = down, -90 = left (clockwise visually)
+function bpoint(cx, cy, r, bearingDeg) {
+const b = bearingDeg * Math.PI / 180;
+return { x: cx + r * Math.sin(b), y: cy - r * Math.cos(b) };
+}
+function arcPath(cx, cy, r, b1, b2) {
+const lo = Math.min(b1, b2), hi = Math.max(b1, b2);
+const p1 = bpoint(cx, cy, r, lo), p2 = bpoint(cx, cy, r, hi);
+const large = (hi - lo) > 180 ? 1 : 0;
+return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+}
+ 
+// ================= LAB RENDER =================
+const O = { x: 220, y: 140 };
+const RAY_LEN = 100;
+const ARC_R = 32;
+ 
+function renderLab() {
+const theta1 = +document.getElementById('angle').value;
+const k1 = document.getElementById('medium1').value;
+const k2 = document.getElementById('medium2').value;
+const n1 = media[k1].n, n2 = media[k2].n;
+ 
+document.getElementById('angle-val').textContent = theta1 + '°';
+document.getElementById('rect-top').setAttribute('fill', media[k1].grad);
+document.getElementById('rect-bottom').setAttribute('fill', media[k2].grad);
+document.getElementById('label-m1').textContent = `${media[k1].name} n₁=${n1.toFixed(2)}`;
+document.getElementById('label-m2').textContent = `${media[k2].name} n₂=${n2.toFixed(2)}`;
+ 
+const result = computeRefraction(n1, n2, theta1);
+const crit = criticalAngle(n1, n2);
+ 
+// incident ray (always drawn, source on the left side)
+const A = bpoint(O.x, O.y, RAY_LEN, -theta1);
+document.getElementById('ray-incident').setAttribute('x1', A.x);
+document.getElementById('ray-incident').setAttribute('y1', A.y);
+document.getElementById('ray-incident').setAttribute('x2', O.x);
+document.getElementById('ray-incident').setAttribute('y2', O.y);
+document.getElementById('drag-handle').setAttribute('cx', A.x);
+document.getElementById('drag-handle').setAttribute('cy', A.y);
+ 
+// arc1 (theta1) between up-normal(0) and incident ray(-theta1)
+document.getElementById('arc1').setAttribute('d', theta1 > 1 ? arcPath(O.x, O.y, ARC_R, -theta1, 0) : '');
+const l1 = bpoint(O.x, O.y, ARC_R + 16, -theta1 / 2);
+document.getElementById('arc1-label').setAttribute('x', l1.x);
+document.getElementById('arc1-label').setAttribute('y', l1.y);
+document.getElementById('arc1-label').textContent = theta1 > 1 ? 'θ₁' : '';
+ 
+const outRay = document.getElementById('ray-out');
+const tirNote = document.getElementById('tir-note');
+const arc2 = document.getElementById('arc2');
+const arc2Label = document.getElementById('arc2-label');
+ 
+if (result.tir) {
+// reflected ray: up-right at bearing +theta1
+const R = bpoint(O.x, O.y, RAY_LEN, theta1);
+outRay.setAttribute('x1', O.x); outRay.setAttribute('y1', O.y);
+outRay.setAttribute('x2', R.x); outRay.setAttribute('y2', R.y);
+outRay.setAttribute('stroke', '#fb7185');
+tirNote.classList.remove('hidden');
+arc2.setAttribute('d', theta1 > 1 ? arcPath(O.x, O.y, ARC_R, 0, theta1) : '');
+const l2 = bpoint(O.x, O.y, ARC_R + 16, theta1 / 2);
+arc2Label.setAttribute('x', l2.x); arc2Label.setAttribute('y', l2.y);
+arc2Label.textContent = theta1 > 1 ? 'θ₁′' : '';
+arc2Label.setAttribute('fill', '#fda4af');
+} else {
+const theta2 = result.theta2;
+const B = bpoint(O.x, O.y, RAY_LEN, 180 - theta2);
+outRay.setAttribute('x1', O.x); outRay.setAttribute('y1', O.y);
+outRay.setAttribute('x2', B.x); outRay.setAttribute('y2', B.y);
+outRay.setAttribute('stroke', '#ffd166');
+tirNote.classList.add('hidden');
+arc2.setAttribute('d', theta2 > 1 ? arcPath(O.x, O.y, ARC_R, 180 - theta2, 180) : '');
+const l2 = bpoint(O.x, O.y, ARC_R + 16, 180 - theta2 / 2);
+arc2Label.setAttribute('x', l2.x); arc2Label.setAttribute('y', l2.y);
+arc2Label.textContent = theta2 > 1 ? 'θ₂' : '';
+arc2Label.setAttribute('fill', '#5eead4');
+}
+ 
+// readouts
+document.getElementById('calc-n1').textContent = n1.toFixed(2);
+document.getElementById('calc-n2').textContent = n2.toFixed(2);
+document.getElementById('calc-t1').textContent = theta1 + '°';
+document.getElementById('calc-t2').textContent = result.tir ? '—' : result.theta2.toFixed(1) + '°';
+document.getElementById('calc-crit').textContent = crit !== null ? crit.toFixed(1) + '°' : '—';
+ 
+const stateEl = document.getElementById('calc-state');
+const reasonEl = document.getElementById('calc-reason');
+if (result.tir) {
+stateEl.textContent = 'انعكاس كلي داخلي ⚠️';
+stateEl.className = 'text-rose-400 font-bold';
+reasonEl.textContent = 'زاوية السقوط تجاوزت الزاوية الحرجة (' + crit.toFixed(1) + '°)، فانعكس الشعاع بالكامل داخل الوسط الأول.';
+} else if (n2 > n1 * 1.001) {
+stateEl.textContent = 'ينكسر نحو الناظم';
+stateEl.className = 'text-emerald-400 font-bold';
+reasonEl.textContent = 'الوسط الثاني أكثف ضوئياً، فيقل سرعة الضوء وتقترب زاوية الانكسار من الناظم.';
+} else if (n1 > n2 * 1.001) {
+stateEl.textContent = 'ينكسر مبتعداً عن الناظم';
+stateEl.className = 'text-amber-300 font-bold';
+reasonEl.textContent = 'الوسط الثاني أقل كثافة ضوئية، فتزداد سرعة الضوء وتبتعد زاوية الانكسار عن الناظم.';
+} else {
+stateEl.textContent = 'بلا انكسار تقريباً';
+stateEl.className = 'text-gray-700 font-bold';
+reasonEl.textContent = 'الوسطان متقاربان جداً في معامل الانكسار، فلا يكاد الشعاع ينحرف.';
+}
+}
+ 
+function swapMedia() {
+const m1 = document.getElementById('medium1'), m2 = document.getElementById('medium2');
+const tmp = m1.value; m1.value = m2.value; m2.value = tmp;
+renderLab();
+}
+ 
+// ---- drag handle ----
+function svgPoint(svg, evt) {
+const pt = svg.createSVGPoint();
+pt.x = evt.clientX; pt.y = evt.clientY;
+return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+function setupDrag() {
+const svg = document.getElementById('lab-svg');
+const handle = document.getElementById('drag-handle');
+handle.addEventListener('pointerdown', (e) => {
+dragging = true;
+handle.setPointerCapture(e.pointerId);
+});
+svg.addEventListener('pointermove', (e) => {
+if (!dragging) return;
+const p = svgPoint(svg, e);
+const dx = Math.abs(p.x - O.x);
+const dy = Math.max(O.y - p.y, 1);
+let ang = Math.atan2(dx, dy) * 180 / Math.PI;
+ang = Math.max(0, Math.min(89, Math.round(ang)));
+document.getElementById('angle').value = ang;
+renderLab();
+});
+['pointerup','pointercancel','pointerleave'].forEach(evt =>
+handle.addEventListener(evt, () => { dragging = false; })
+);
+}
+ 
+// ================= CHALLENGE =================
+function newChallenge() {
+challengeTarget = challengeTargets[Math.floor(Math.random() * challengeTargets.length)];
+challengeAchieved = false;
+document.getElementById('challenge-target').innerHTML = `<p class="font-bold text-amber-300">${challengeTarget.text}</p>`;
+document.getElementById('challenge-result').innerHTML = '';
+updateChallenge();
+}
+function updateChallenge() {
+const theta1 = +document.getElementById('ch-angle').value;
+const k1 = document.getElementById('ch-medium1').value;
+const k2 = document.getElementById('ch-medium2').value;
+const n1 = media[k1].n, n2 = media[k2].n;
+document.getElementById('ch-angle-val').textContent = theta1 + '°';
+ 
+const result = computeRefraction(n1, n2, theta1);
+const state = { n1, n2, theta1, tir: result.tir, theta2: result.tir ? null : result.theta2 };
+const res = document.getElementById('challenge-result');
+if (!challengeTarget) return;
+ 
+if (challengeTarget.check(state)) {
+if (!challengeAchieved) {
+challengeAchieved = true;
+challengeScore++;
+document.getElementById('challenge-score').textContent = challengeScore;
+}
+res.innerHTML = '<p class="text-emerald-400 font-bold text-lg">🎉 أحسنت! تحقق الهدف</p>';
+} else {
+res.innerHTML = '<p class="text-gray-500 text-sm">حاول مرة أخرى...</p>';
+}
+}
+ 
+// ================= QUIZ =================
+function renderQuestion() {
+const q = quizQuestions[quizIndex];
+const container = document.getElementById('quiz-container');
+document.getElementById('q-num').textContent = quizIndex + 1;
+document.getElementById('quiz-next').classList.add('hidden');
+ 
+let html = `<p class="text-lg font-bold mb-4 text-slate-100">${q.q}</p>`;
+if (q.type === 'mc') {
+html += q.opts.map((o,i) => `<button onclick="answerQuiz(${i})" class="quiz-opt block w-full text-right p-3 mb-2 bg-white/5 hover:bg-white/10 rounded-lg transition border border-white/10">${o}</button>`).join('');
+} else {
+html += `<div class="flex gap-3">
+<button onclick="answerQuiz(true)" class="quiz-opt flex-1 p-3 bg-emerald-900/25 hover:bg-emerald-800/35 border border-emerald-500/30 rounded-lg font-bold">صح ✓</button>
+<button onclick="answerQuiz(false)" class="quiz-opt flex-1 p-3 bg-rose-900/25 hover:bg-rose-800/35 border border-rose-500/30 rounded-lg font-bold">خطأ ✗</button>
+</div>`;
+}
+container.innerHTML = html;
+}
+function answerQuiz(answer) {
+const q = quizQuestions[quizIndex];
+const correct = answer === q.ans;
+if (correct) quizScore++;
+document.getElementById('q-score').textContent = quizScore;
+ 
+document.querySelectorAll('.quiz-opt').forEach(b => {
+b.disabled = true;
+b.classList.add('opacity-50','cursor-not-allowed');
+});
+ 
+const container = document.getElementById('quiz-container');
+container.innerHTML += `<div class="mt-3 p-3 rounded-lg ${correct ? 'bg-emerald-900/25 border border-emerald-500/30' : 'bg-rose-900/25 border border-rose-500/30'}">
+<p class="font-bold ${correct ? 'text-emerald-400' : 'text-rose-400'}">${correct ? 'إجابة صحيحة! 🎉' : 'إجابة خاطئة'}</p>
+</div>`;
+ 
+if (quizIndex < quizQuestions.length - 1) {
+document.getElementById('quiz-next').classList.remove('hidden');
+} else {
+document.getElementById('quiz-final').classList.remove('hidden');
+document.getElementById('quiz-final').innerHTML = `
+<p class="font-display text-2xl font-bold text-amber-300 mb-2">انتهى الاختبار!</p>
+<p class="text-lg">حصلت على <span class="text-amber-300 font-bold">${quizScore}</span> من 10</p>
+<p class="mt-2 text-sm text-gray-500">${quizScore>=8?'ممتاز! أداء رائع 🌟':quizScore>=5?'جيد! واصل التعلم 📚':'حاول مراجعة الدرس وإعادة الاختبار 💪'}</p>
+<button onclick="resetQuiz()" class="mt-3 px-4 py-2 bg-amber-400 text-slate-900 rounded-lg font-bold">إعادة الاختبار</button>`;
+}
+}
+function nextQuestion() { quizIndex++; renderQuestion(); }
+function resetQuiz() {
+quizIndex = 0; quizScore = 0;
+document.getElementById('q-score').textContent = 0;
+document.getElementById('quiz-final').classList.add('hidden');
+renderQuestion();
+}
+ 
+// ================= INIT =================
+renderConcepts();
+renderApps();
+ 
+fillMediumSelect(document.getElementById('medium1'), 'air');
+fillMediumSelect(document.getElementById('medium2'), 'water');
+fillMediumSelect(document.getElementById('ch-medium1'), 'air');
+fillMediumSelect(document.getElementById('ch-medium2'), 'water');
+ 
+renderLab();
+setupDrag();
+newChallenge();
+renderQuestion();
+</script>
+</body>
+</html>

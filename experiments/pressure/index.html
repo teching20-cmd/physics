@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="h-full" dir="rtl" lang="ar">
+<head><link href="../../images/favicon.png" rel="icon" type="image/png"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>استكشاف الضغط في السوائل | SKISince</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+  * { font-family: 'Noto Kufi Arabic', sans-serif; }
+  html, body { height: 100%; margin: 0; }
+  .app-wrapper { height: 100%; overflow-y: auto; overflow-x: hidden; }
+
+  .water-tank {
+    background: linear-gradient(180deg, rgba(59,130,246,0.12) 0%, rgba(37,99,235,0.45) 35%, rgba(30,58,138,0.85) 100%);
+    border: 3px solid #1e40af;
+    border-radius: 0 0 14px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .water-tank::before {
+    content: '';
+    position: absolute;
+    top: 8%; left: 0; right: 0; height: 3px;
+    background: rgba(255,255,255,0.4);
+    animation: wave 3s ease-in-out infinite;
+  }
+  @keyframes wave { 0%,100%{transform:translateX(-6px) scaleY(1)} 50%{transform:translateX(6px) scaleY(1.6)} }
+
+  .bubble { position: absolute; width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; animation: rise 4s infinite; }
+  @keyframes rise { 0%{bottom:0;opacity:.7} 100%{bottom:100%;opacity:0} }
+
+  .nav-btn { transition: all .3s; }
+  .nav-btn.active { background: #1e40af; color: #fff; transform: scale(1.05); }
+
+  .fade-in { animation: fadeIn .5s ease-out; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .intro-sink { animation: introSink 4s ease-in-out infinite; }
+  @keyframes introSink { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,40px)} }
+
+  input[type=range] { direction: ltr; accent-color: #38bdf8; }
+
+  .concept-card { transition: transform .3s, box-shadow .3s; }
+  .concept-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+
+  .jet { position: absolute; height: 3px; background: linear-gradient(90deg, rgba(147,197,253,.9), rgba(147,197,253,0)); border-radius: 2px; transform-origin: left center; }
+
+  .pressure-overlay { position:absolute; inset:0; pointer-events:none;
+    background: linear-gradient(180deg, rgba(248,113,113,0) 0%, rgba(248,113,113,0.35) 100%); }
+
+  .expl-card { transition: transform .3s; }
+  .expl-card:hover { transform: scale(1.02); }
+</style>
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+    ocean: { 50:'#eff6ff',100:'#dbeafe',200:'#bfdbfe',300:'#93c5fd',400:'#60a5fa',500:'#3b82f6',600:'#2563eb',700:'#1d4ed8',800:'#1e40af',900:'#1e3a8a' }
+  }}}}
+</script>
+
+
+</head>
+<body class="h-full bg-slate-50 text-gray-900">
+<div class="app-wrapper w-full" id="app">
+<!-- Navigation -->
+<nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200 shadow-sm px-4 py-3">
+<div class="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-2">
+<h1 class="canva-text font-bold text-ocean-300" data-template-id="nav-title">استكشاف الضغط في السوائل</h1>
+<div class="flex flex-wrap gap-1 text-xs">
+<button class="nav-btn active px-3 py-1.5 rounded-full bg-slate-700" data-nav="intro" data-template-id="nav-intro" onclick="showSection('intro')">المقدمة</button> <button class="nav-btn px-3 py-1.5 rounded-full bg-slate-700" data-nav="concepts" data-template-id="nav-concepts" onclick="showSection('concepts')">المفاهيم</button> <button class="nav-btn px-3 py-1.5 rounded-full bg-slate-700" data-nav="lab" data-template-id="nav-lab" onclick="showSection('lab')">المختبر</button> <button class="nav-btn px-3 py-1.5 rounded-full bg-slate-700" data-nav="explain" data-template-id="nav-explain" onclick="showSection('explain')">الشرح</button> <button class="nav-btn px-3 py-1.5 rounded-full bg-slate-700" data-nav="apps" data-template-id="nav-apps" onclick="showSection('apps')">التطبيقات</button> <button class="nav-btn px-3 py-1.5 rounded-full bg-slate-700" data-nav="quiz" data-template-id="nav-quiz" onclick="showSection('quiz')">الاختبار</button> <button class="nav-btn px-3 py-1.5 rounded-full bg-slate-700" data-nav="summary" data-template-id="nav-summary" onclick="showSection('summary')">الملخص</button>
+</div>
+</div>
+</nav>
+<main class="max-w-6xl mx-auto px-4 py-6">
+<!-- Section 1: Intro -->
+<section class="fade-in" id="sec-intro">
+<div class="text-center mb-8">
+<h2 class="canva-text font-extrabold text-ocean-300 mb-4" data-template-id="intro-title">الضغط في السوائل</h2>
+<p class="canva-text text-gray-700 max-w-2xl mx-auto mb-6" data-template-id="intro-lead">الضغط الهيدروستاتيكي هو الضغط الذي يفرضه سائل ساكن بسبب وزنه، ويزداد كلما ازددنا عمقًا داخل السائل.</p>
+<div class="bg-gradient-to-r from-amber-500/20 to-orange-500/20 border border-amber-500/40 rounded-xl p-6 max-w-2xl mx-auto mb-8">
+<p class="canva-text font-bold text-amber-300" data-template-id="intro-question">🤔 لماذا يشعر الغواص بضغط أكبر كلما نزل لأعماق أبعد؟</p>
+</div>
+</div>
+<div class="flex justify-center">
+<div class="w-56 sm:w-72 h-80 water-tank rounded-xl relative">
+<div class="bubble" style="left:20%;animation-delay:0s"></div>
+<div class="bubble" style="left:55%;animation-delay:1.4s"></div>
+<div class="bubble" style="left:78%;animation-delay:2.8s"></div><!-- pressure gradient -->
+<div class="pressure-overlay"></div><!-- diver -->
+<div class="intro-sink absolute" style="top:30%;left:50%">
+<svg height="60" viewBox="0 0 46 60" width="46"><circle cx="23" cy="12" fill="#fbbf24" r="9"></circle><rect fill="#0ea5e9" height="22" rx="6" width="16" x="15" y="20"></rect><rect fill="#0284c7" height="5" rx="2" width="8" x="9" y="24"></rect><rect fill="#0284c7" height="5" rx="2" width="8" x="29" y="24"></rect><rect fill="#0369a1" height="14" rx="3" width="6" x="16" y="42"></rect><rect fill="#0369a1" height="14" rx="3" width="6" x="24" y="42"></rect><circle cx="23" cy="11" fill="none" r="6" stroke="#38bdf8" stroke-width="2"></circle>
+</svg>
+</div><!-- depth pressure markers -->
+<div class="absolute left-2 top-[25%] text-[10px] text-white/80">
+        ضغط منخفض
+       </div>
+<div class="absolute left-2 top-[55%] text-[10px] text-orange-200">
+        ضغط متوسط
+       </div>
+<div class="absolute left-2 bottom-2 text-[10px] text-red-300 font-bold">
+        ضغط مرتفع
+       </div>
+</div>
+</div>
+</section><!-- Section 2: Concepts -->
+<section class="fade-in hidden" id="sec-concepts">
+<h2 class="canva-text font-bold text-ocean-300 mb-2 text-center" data-template-id="concepts-title">المفاهيم الأساسية</h2>
+<p class="canva-text text-gray-500 text-center mb-6" data-template-id="concepts-hint">اضغط على أي بطاقة لمعرفة المزيد</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- 9 bound concept cards -->
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c1')">
+<div class="text-3xl mb-2">
+        📏
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c1-title">العمق (h)</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c2')">
+<div class="text-3xl mb-2">
+        💪
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c2-title">القوة</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c3')">
+<div class="text-3xl mb-2">
+        🟦
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c3-title">المساحة</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c4')">
+<div class="text-3xl mb-2">
+        💧
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c4-title">كثافة السائل (ρ)</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c5')">
+<div class="text-3xl mb-2">
+        ⬇️
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c5-title">تسارع الجاذبية (g)</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c6')">
+<div class="text-3xl mb-2">
+        📦
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c6-title">شكل الإناء</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c7')">
+<div class="text-3xl mb-2">
+        🌍
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c7-title">الضغط الجوي</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c8')">
+<div class="text-3xl mb-2">
+        🌊
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c8-title">الضغط الهيدروستاتيكي</h3>
+</div>
+<div class="concept-card bg-white border border-gray-200 rounded-xl p-4 cursor-pointer shadow-sm" onclick="showConcept('c9')">
+<div class="text-3xl mb-2">
+        ➕
+       </div>
+<h3 class="canva-text font-bold text-ocean-300" data-template-id="c9-title">الضغط الكلي</h3>
+</div>
+</div><!-- Concept modal: all detail texts are bound (in HTML), visibility toggled -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60" id="concept-modal" onclick="this.classList.add('hidden')">
+<div class="bg-white rounded-2xl p-6 max-w-md w-full border border-blue-200 shadow-xl max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
+<div class="concept-detail" data-cid="c1">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c1-title-m">العمق (h)</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c1-def">المسافة الرأسية بين سطح السائل والنقطة التي نقيس عندها الضغط. كلما زاد العمق زاد الضغط.</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c1-ex">🎯 مثال: الضغط عند عمق 20 مترًا أكبر من الضغط عند عمق 5 أمتار في السائل نفسه.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c2">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c2-title-m">القوة</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c2-def">التأثير الذي يمارسه السائل على سطح معيّن نتيجة وزنه، وتُقاس بوحدة النيوتن (N).</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c2-ex">🎯 مثال: وزن عمود الماء فوق نقطة معينة يولّد قوة ضغط تدفع لأسفل ولجميع الاتجاهات.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c3">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c3-title-m">المساحة</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c3-def">مقدار السطح الذي تؤثر عليه القوة، وتُقاس بوحدة المتر المربع (m²). الضغط = القوة ÷ المساحة.</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c3-ex">🎯 مثال: نفس القوة الموزّعة على مساحة أصغر تُنتج ضغطًا أكبر.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c4">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c4-title-m">كثافة السائل (ρ)</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c4-def">كتلة وحدة الحجم من السائل، وتُقاس بـ kg/m³. كلما زادت كثافة السائل زاد الضغط عند العمق نفسه.</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c4-ex">🎯 مثال: الزئبق أكثف من الماء بكثير، لذا يولّد ضغطًا أكبر عند العمق نفسه.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c5">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c5-title-m">تسارع الجاذبية الأرضية (g)</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c5-def">المقدار الذي تتسارع به الأجسام نحو الأرض بفعل الجاذبية، ويُستخدم في حساب وزن عمود السائل، وقيمته على سطح الأرض تقريبًا 9.8 m/s².</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c5-ex">🎯 مثال: في حسابات الضغط نستخدم القيمة الثابتة g = 9.8 m/s² على سطح الأرض.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c6">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c6-title-m">شكل الإناء</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c6-def">الضغط عند عمق معيّن لا يعتمد على شكل الوعاء أو كمية السائل الكلية، بل على العمق وكثافة السائل فقط.</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c6-ex">🎯 مثال: إناء ضيق وإناء عريض يحتويان الماء نفسه بنفس العمق لهما الضغط نفسه عند القاع.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c7">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c7-title-m">الضغط الجوي</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c7-def">الضغط الذي يفرضه الهواء المحيط بالأرض على كل الأسطح، وقيمته عند سطح البحر تقريبًا 101325 باسكال (Pa).</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c7-ex">🎯 مثال: يُضاف الضغط الجوي إلى الضغط الهيدروستاتيكي للحصول على الضغط الكلي داخل السائل.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c8">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c8-title-m">الضغط الهيدروستاتيكي</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c8-def">الضغط الناتج عن وزن السائل نفسه فقط (دون احتساب الضغط الجوي)، ويُحسب بالعلاقة P = ρ × g × h.</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c8-ex">🎯 مثال: هو الضغط الإضافي الذي يشعر به الغواص كلما نزل لأعماق أكبر.</p>
+</div>
+<div class="concept-detail hidden" data-cid="c9">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="c9-title-m">الضغط الكلي</h3>
+<p class="canva-text text-gray-700 mb-3" data-template-id="c9-def">مجموع الضغط الجوي والضغط الهيدروستاتيكي معًا، ويمثّل الضغط الفعلي الذي يشعر به جسم مغمور في السائل.</p>
+<p class="canva-text text-amber-300 mb-3" data-template-id="c9-ex">🎯 مثال: الضغط الكلي = الضغط الجوي (101.3 kPa) + الضغط الهيدروستاتيكي عند ذلك العمق.</p>
+</div><button class="canva-button w-full py-2 bg-ocean-600 rounded-lg text-white font-bold" data-template-id="modal-close" onclick="document.getElementById('concept-modal').classList.add('hidden')">إغلاق</button>
+</div>
+</div>
+</section><!-- Section 3: Lab -->
+<section class="fade-in hidden" id="sec-lab">
+<h2 class="canva-text font-bold text-ocean-300 mb-4 text-center" data-template-id="lab-title">المختبر التفاعلي</h2>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<div class="lg:col-span-2">
+<div class="water-tank w-full h-96 rounded-xl relative" id="lab-tank">
+<div class="bubble" style="left:15%;animation-delay:0s"></div>
+<div class="bubble" style="left:48%;animation-delay:1s"></div>
+<div class="bubble" style="left:80%;animation-delay:2s"></div><!-- dynamic pressure overlay -->
+<div class="absolute inset-0 pointer-events-none" id="lab-pressure"></div><!-- probe / diver -->
+<div class="absolute transition-all duration-300" id="lab-probe" style="top:10%;left:50%;transform:translateX(-50%)">
+<svg height="52" viewBox="0 0 46 60" width="40"><circle cx="23" cy="12" fill="#fbbf24" r="9"></circle><rect fill="#0ea5e9" height="22" rx="6" width="16" x="15" y="20"></rect><rect fill="#0369a1" height="14" rx="3" width="6" x="16" y="42"></rect><rect fill="#0369a1" height="14" rx="3" width="6" x="24" y="42"></rect>
+</svg>
+</div><!-- pressure indicator ring -->
+<div class="absolute left-2 bottom-2 flex items-center gap-2 bg-black/40 rounded-lg px-2 py-1" id="lab-ring">
+<span class="text-[10px] text-white/70" data-template-id="lab-ring-label">الضغط عند هذا العمق:</span> <span class="text-xs font-bold text-red-300" id="lab-ring-val"></span>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+<h3 class="canva-text font-bold text-ocean-300 mb-3" data-template-id="lab-controls-title">أدوات التحكم</h3>
+<div class="space-y-4">
+<div>
+<label class="canva-text text-sm text-gray-500" data-template-id="lab-depth-label" for="lab-depth">العمق (h):</label>
+<div class="text-white font-bold text-sm mb-1"><span id="lab-depth-val">5</span> m
+         </div><input class="w-full" id="lab-depth" max="50" min="0" oninput="updateLab()" type="range" value="5"/>
+</div>
+<div>
+<label class="canva-text text-sm text-gray-500" data-template-id="lab-liquid-label" for="lab-liquid">نوع السائل:</label> <select class="w-full mt-1 bg-slate-700 border border-slate-600 rounded p-2 text-gray-900" id="lab-liquid" onchange="updateLab()"> <option value="1000">ماء</option> <option value="1025">ماء مالح</option> <option value="850">زيت</option> <option value="13600">زئبق</option> </select>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-200">
+<h4 class="canva-text font-bold text-sm text-ocean-300 mb-2" data-template-id="lab-live-title">الحسابات الحية</h4>
+<div class="space-y-1 text-sm">
+<p class="text-gray-500"><span class="canva-text" data-template-id="lab-l-depth">العمق:</span> <span class="text-white font-bold" id="calc-depth">5 m</span></p>
+<p class="text-gray-500"><span class="canva-text" data-template-id="lab-l-liq">السائل:</span> <span class="text-white font-bold" id="calc-liqname">ماء</span></p>
+<p class="text-gray-500"><span class="canva-text" data-template-id="lab-l-density">الكثافة (ρ):</span> <span class="text-white font-bold" id="calc-density">1000</span></p>
+<p class="text-gray-500"><span class="canva-text" data-template-id="lab-l-pressure">الضغط الهيدروستاتيكي:</span> <span class="text-amber-300 font-bold" id="calc-pressure">—</span></p>
+<p class="text-gray-500"><span class="canva-text" data-template-id="lab-l-total">الضغط الكلي:</span> <span class="text-white font-bold" id="calc-total">—</span></p>
+<p class="text-xs text-sky-300 mt-1" id="calc-reason"></p>
+</div>
+</div>
+</div>
+</div>
+</section><!-- Section 6: Explain -->
+<section class="fade-in hidden" id="sec-explain">
+<h2 class="canva-text font-bold text-ocean-300 mb-6 text-center" data-template-id="explain-title">لماذا يحدث هذا؟</h2>
+<div class="max-w-3xl mx-auto space-y-4">
+<div class="expl-card bg-gradient-to-br from-ocean-900/50 to-slate-800 border border-ocean-500/30 rounded-2xl p-6">
+<div class="text-center text-xl font-bold text-ocean-300 mb-3" style="direction:ltr">
+        P = ρ × g × h
+       </div>
+<h3 class="canva-text font-bold text-amber-300 mb-2" data-template-id="expl1-title">قانون الضغط الهيدروستاتيكي</h3>
+<p class="canva-text text-gray-700 text-sm" data-template-id="expl1-text">ينص القانون على أن الضغط في سائل ساكن يتناسب طرديًا مع كثافة السائل (ρ) وتسارع الجاذبية الأرضية (g) وعمق النقطة عن السطح (h). كلما زاد أي من هذه العوامل، زاد الضغط.</p>
+</div>
+<div class="expl-card bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+<h3 class="canva-text font-bold text-amber-300 mb-2" data-template-id="expl2-title">الضغط لا يعتمد على شكل الإناء</h3>
+<p class="canva-text text-gray-700 text-sm" data-template-id="expl2-text">عند العمق نفسه، يكون الضغط متساويًا بغض النظر عن شكل الوعاء أو كمية السائل فيه، لأنه يعتمد فقط على العمق وكثافة السائل.</p>
+</div>
+<div class="expl-card bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+<h3 class="canva-text font-bold text-amber-300 mb-2" data-template-id="expl3-title">جميع النقاط عند العمق نفسه لها الضغط نفسه</h3>
+<p class="canva-text text-gray-700 text-sm" data-template-id="expl3-text">النقاط الثلاث في الشكل أدناه تقع على المستوى الأفقي نفسه (العمق نفسه)، لذلك يكون الضغط عليها متساويًا تمامًا مهما اختلف موقعها الأفقي داخل السائل.</p><!-- same depth = same pressure diagram -->
+<div class="mt-4 relative water-tank h-28 rounded-lg">
+<div class="absolute top-1/2 -translate-y-1/2 left-[15%] w-4 h-4 rounded-full bg-amber-400 border-2 border-white"></div>
+<div class="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-amber-400 border-2 border-white"></div>
+<div class="absolute top-1/2 -translate-y-1/2 left-[85%] w-4 h-4 rounded-full bg-amber-400 border-2 border-white"></div>
+<div class="absolute top-1/2 left-0 right-0 border-t border-dashed border-white/40"></div>
+</div>
+<p class="canva-text text-xs text-sky-300 mt-2 text-center" data-template-id="expl3-caption">نفس العمق = نفس الضغط، بغض النظر عن الموضع الأفقي</p>
+</div>
+</div>
+</section><!-- Section 7: Applications -->
+<section class="fade-in hidden" id="sec-apps">
+<h2 class="canva-text font-bold text-ocean-300 mb-6 text-center" data-template-id="apps-title">تطبيقات حياتية</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-white border border-gray-200 rounded-xl p-5 concept-card shadow-sm">
+<div class="text-4xl mb-3">
+        🤿
+       </div>
+<h3 class="canva-text font-bold text-ocean-300 mb-2" data-template-id="app1-title">بدلات الغوص</h3>
+<p class="canva-text text-sm text-gray-500" data-template-id="app1-desc">تُصمَّم بدلات الغوص لتتحمّل الضغط المتزايد مع العمق وتحمي الغواص من تأثيراته على الجسم.</p>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-5 concept-card shadow-sm">
+<div class="text-4xl mb-3">
+        🏞️
+       </div>
+<h3 class="canva-text font-bold text-ocean-300 mb-2" data-template-id="app2-title">السدود المائية</h3>
+<p class="canva-text text-sm text-gray-500" data-template-id="app2-desc">تُبنى قواعد السدود أكثر سمكًا من القمة، لأن الضغط عند القاع أكبر بكثير بسبب زيادة العمق.</p>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-5 concept-card shadow-sm">
+<div class="text-4xl mb-3">
+        🔱
+       </div>
+<h3 class="canva-text font-bold text-ocean-300 mb-2" data-template-id="app3-title">الغواصات</h3>
+<p class="canva-text text-sm text-gray-500" data-template-id="app3-desc">تتحمّل أجسام الغواصات ضغطًا هائلًا في الأعماق الكبيرة، لذا تُصنع بهياكل معدنية سميكة ومقوّاة.</p>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-5 concept-card shadow-sm">
+<div class="text-4xl mb-3">
+        🚰
+       </div>
+<h3 class="canva-text font-bold text-ocean-300 mb-2" data-template-id="app4-title">شبكات المياه المنزلية</h3>
+<p class="canva-text text-sm text-gray-500" data-template-id="app4-desc">يعتمد ضغط المياه في الصنابير على ارتفاع خزان المياه، فكلما ارتفع الخزان زاد الضغط في الأنابيب.</p>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-5 concept-card shadow-sm">
+<div class="text-4xl mb-3">
+        🛥️
+       </div>
+<h3 class="canva-text font-bold text-ocean-300 mb-2" data-template-id="app5-title">هياكل السفن</h3>
+<p class="canva-text text-sm text-gray-500" data-template-id="app5-desc">تُصمَّم الأجزاء السفلية للسفن لتتحمّل ضغط الماء المتزايد، خصوصًا في السفن الكبيرة ذات الغاطس العميق.</p>
+</div>
+</div>
+</section><!-- Section 8: Quiz -->
+<section class="fade-in hidden" id="sec-quiz">
+<h2 class="canva-text font-bold text-ocean-300 mb-4 text-center" data-template-id="quiz-title">اختبار تفاعلي</h2>
+<div class="max-w-2xl mx-auto">
+<div class="flex justify-between items-center mb-4">
+<span class="text-sm text-gray-500"><span class="canva-text" data-template-id="quiz-qlabel">السؤال</span> <span id="q-num">1</span>/7</span> <span class="text-sm text-amber-400 font-bold"><span class="canva-text" data-template-id="quiz-scorelabel">النتيجة:</span> <span id="q-score">0</span>/8</span>
+</div>
+<div class="bg-white rounded-xl p-6 border border-gray-200 shadow-sm" id="quiz-container"></div><button class="canva-button hidden w-full mt-4 py-2 bg-ocean-600 hover:bg-ocean-500 rounded-lg font-bold transition" data-template-id="quiz-next-btn" id="quiz-next" onclick="nextQuestion()">السؤال التالي</button>
+<div class="hidden mt-4 text-center p-6 bg-gradient-to-br from-blue-50 to-white rounded-xl border border-blue-200" id="quiz-final"></div>
+</div>
+</section><!-- Section 9: Summary -->
+<section class="fade-in hidden" id="sec-summary">
+<h2 class="canva-text font-bold text-ocean-300 mb-6 text-center" data-template-id="summary-title">ملخص الدرس</h2>
+<div class="max-w-3xl mx-auto bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+<div class="text-center mb-6">
+<span class="canva-tag inline-block bg-ocean-600 rounded-full px-6 py-3 font-bold" data-template-id="summary-center">الضغط في السوائل</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+<div class="bg-gray-50 rounded-lg p-4 text-center">
+<p class="canva-text font-bold text-amber-300 mb-1" data-template-id="sum1-title">يعتمد على</p>
+<p class="canva-text text-sm text-gray-700" data-template-id="sum1-text">كثافة السائل (ρ) × تسارع الجاذبية (g) × العمق (h)</p>
+</div>
+<div class="bg-gray-50 rounded-lg p-4 text-center">
+<p class="canva-text font-bold text-amber-300 mb-1" data-template-id="sum2-title">القانون</p>
+<p class="canva-text text-sm text-gray-700" data-template-id="sum2-text">P = ρ × g × h ثم يُضاف الضغط الجوي للحصول على الضغط الكلي</p>
+</div>
+</div>
+<div class="bg-gray-50 rounded-lg p-4">
+<p class="canva-text font-bold text-ocean-300 mb-2 text-center" data-template-id="sum-points-title">النقاط الرئيسية</p>
+<ul class="text-sm text-gray-700 space-y-2 list-disc pr-5">
+<li class="canva-text" data-template-id="sum-p1">الضغط الهيدروستاتيكي يزداد طرديًا مع زيادة العمق</li>
+<li class="canva-text" data-template-id="sum-p2">كلما زادت كثافة السائل زاد الضغط عند العمق نفسه</li>
+<li class="canva-text" data-template-id="sum-p3">الضغط عند نقطة معينة لا يعتمد على شكل الإناء أو كمية السائل</li>
+<li class="canva-text" data-template-id="sum-p4">جميع النقاط الواقعة عند العمق نفسه لها الضغط نفسه في كل الاتجاهات</li>
+<li class="canva-text" data-template-id="sum-p5">الضغط الكلي = الضغط الجوي + الضغط الهيدروستاتيكي</li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+</div><!-- Back to site -->
+<footer class="experiment-back-footer">
+<a href="../../index.html">العودة للرئيسية</a>
+<span style="margin: 0 8px;">•</span>
+<a href="../../experiments.html">جميع التجارب</a>
+</footer>
+<style>
+.experiment-back-footer {
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 20px;
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+.experiment-back-footer a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 700;
+}
+.experiment-back-footer a:hover {
+    text-decoration: underline;
+}
+</style>
+
+
+<script>
+  const G = 9.8, PATM = 101325;
+
+  function showSection(id) {
+    document.querySelectorAll('[id^="sec-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById('sec-'+id).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.nav === id);
+    });
+  }
+
+  // === Concepts modal (visibility toggle only) ===
+  function showConcept(cid) {
+    document.querySelectorAll('.concept-detail').forEach(d => {
+      d.classList.toggle('hidden', d.dataset.cid !== cid);
+    });
+    document.getElementById('concept-modal').classList.remove('hidden');
+  }
+
+  // === LAB (pressure vs depth) ===
+  const liquidNames = { '1000':'ماء', '1025':'ماء مالح', '850':'زيت', '13600':'زئبق' };
+
+  function updateLab() {
+    const depth = +document.getElementById('lab-depth').value;
+    const rho = +document.getElementById('lab-liquid').value;
+    document.getElementById('lab-depth-val').textContent = depth;
+
+    const p = rho * G * depth;           // hydrostatic pressure (Pa)
+    const total = p + PATM;
+    const pKpa = (p/1000).toFixed(1);
+    const totalKpa = (total/1000).toFixed(1);
+
+    document.getElementById('calc-depth').textContent = depth + ' m';
+    document.getElementById('calc-liqname').textContent = liquidNames[rho];
+    document.getElementById('calc-density').textContent = rho + ' kg/m³';
+    document.getElementById('calc-pressure').textContent = pKpa + ' kPa';
+    document.getElementById('calc-total').textContent = totalKpa + ' kPa';
+    document.getElementById('lab-ring-val').textContent = pKpa + ' kPa';
+
+    // move probe (5% margin at top for surface)
+    const topPct = 6 + (depth/50)*82;
+    document.getElementById('lab-probe').style.top = topPct + '%';
+
+    // pressure overlay intensity scales with depth+density
+    const intensity = Math.min(0.55, (p / (13600*G*50)) * 3 + 0.1);
+    document.getElementById('lab-pressure').style.background =
+      `linear-gradient(180deg, rgba(248,113,113,0) 0%, rgba(248,113,113,${intensity}) 100%)`;
+
+    document.getElementById('calc-reason').textContent =
+      `الضغط يزداد طردياً مع العمق ومع كثافة السائل: P = ρ·g·h.`;
+  }
+
+  // === QUIZ ===
+  const quizData = [
+    {q:'ما العلاقة بين العمق والضغط في السائل؟', opts:['عكسية','طردية','لا علاقة','عشوائية'], ans:1},
+    {q:'أي سائل يعطي أكبر ضغط عند نفس العمق؟', opts:['الزئبق','الماء','الزيت','الماء المالح'], ans:0},
+    {q:'الضغط الهيدروستاتيكي يحسب بالعلاقة P = ρ·g·h', ans:true},
+    {q:'يقل الضغط كلما نزلنا لأعماق أكبر داخل السائل', ans:false},
+    {q:'ما وحدة قياس الضغط؟', opts:['نيوتن','متر','باسكال','كيلوغرام'], ans:2},
+    {q:'النقاط الواقعة على العمق نفسه لها الضغط نفسه', ans:true},
+    {q:'يزداد الضغط الكلي بإضافة الضغط الجوي إلى الضغط الهيدروستاتيكي', ans:true},
+  ];
+
+  let quizIndex = 0, quizScore = 0;
+
+  function renderQuestion() {
+    const q = quizData[quizIndex];
+    const container = document.getElementById('quiz-container');
+    document.getElementById('q-num').textContent = quizIndex + 1;
+    document.getElementById('quiz-next').classList.add('hidden');
+
+    let html = `<p class="text-lg font-bold mb-4">${q.q}</p>`;
+    if (q.opts) {
+      html += q.opts.map((o,i) => `<button onclick="answerQuiz(${i})" class="quiz-opt block w-full text-right p-3 mb-2 bg-gray-50 hover:bg-gray-100 rounded-lg transition border border-gray-200 text-gray-900">${o}</button>`).join('');
+    } else {
+      html += `<div class="flex gap-3"><button onclick="answerQuiz(true)" class="quiz-opt flex-1 p-3 bg-green-50 hover:bg-green-100 border border-green-300 rounded-lg font-bold text-green-800">صح ✓</button><button onclick="answerQuiz(false)" class="quiz-opt flex-1 p-3 bg-red-50 hover:bg-red-100 border border-red-300 rounded-lg font-bold text-red-800">خطأ ✗</button></div>`;
+    }
+    container.innerHTML = html;
+  }
+
+  function answerQuiz(answer) {
+    const q = quizData[quizIndex];
+    const correct = answer === q.ans;
+    if (correct) quizScore++;
+    document.getElementById('q-score').textContent = quizScore;
+
+    document.querySelectorAll('.quiz-opt').forEach(b => {
+      b.disabled = true; b.classList.add('opacity-50','cursor-not-allowed');
+    });
+
+    const container = document.getElementById('quiz-container');
+    container.innerHTML += `<div class="mt-3 p-3 rounded-lg ${correct?'bg-green-900/30 border border-green-500/30':'bg-red-900/30 border border-red-500/30'}"><p class="font-bold ${correct?'text-green-400':'text-red-400'}">${correct?'إجابة صحيحة! 🎉':'إجابة خاطئة'}</p><p class="text-xs text-gray-700 mt-1">${q.exp||'تذكّر أن الضغط يزداد طردياً مع العمق ومع كثافة السائل.'}</p></div>`;
+
+    if (quizIndex < quizData.length - 1) {
+      document.getElementById('quiz-next').classList.remove('hidden');
+    } else {
+      const finalEl = document.getElementById('quiz-final');
+      finalEl.classList.remove('hidden');
+      finalEl.innerHTML = `<p class="text-2xl font-bold text-ocean-300 mb-2">انتهى الاختبار!</p><p class="text-lg">حصلت على <span class="text-amber-400 font-bold">${quizScore}</span> من ${quizData.length}</p><p class="mt-2 text-sm text-gray-500">${quizScore>=7?'ممتاز! فهمت العلاقة بين العمق والضغط 🌟':quizScore>=4?'جيد! واصل الاستكشاف 📚':'راجع المختبر والرسم البياني ثم أعد المحاولة 💪'}</p><button onclick="resetQuiz()" class="mt-3 px-4 py-2 bg-ocean-600 rounded-lg font-bold">إعادة الاختبار</button>`;
+    }
+  }
+
+  function nextQuestion() { quizIndex++; renderQuestion(); }
+  function resetQuiz() {
+    quizIndex = 0; quizScore = 0;
+    document.getElementById('q-score').textContent = 0;
+    document.getElementById('quiz-final').classList.add('hidden');
+    renderQuestion();
+  }
+
+  // === INIT ===
+  updateLab();
+  renderQuestion();
+  lucide.createIcons();
+</script>
+</body>
+</html>

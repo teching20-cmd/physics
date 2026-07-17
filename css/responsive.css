@@ -1,0 +1,204 @@
+/*=========================================
+    Responsive Design
+=========================================*/
+
+@media (max-width:992px){
+
+    .hero .container{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+
+    }
+
+    .hero-image{
+
+        order:-1;
+
+    }
+
+    .hero-buttons{
+
+        justify-content:center;
+
+    }
+
+    .about-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .statistics-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .footer-container{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+
+    }
+
+}
+@media (max-width:768px){
+
+    .nav-menu{
+
+        display:none;
+
+    }
+
+    .menu-button{
+
+        display:block;
+
+    }
+
+    .hero{
+
+        min-height:auto;
+
+        padding:70px 0;
+
+    }
+
+    .hero h1{
+
+        font-size:38px;
+
+    }
+
+    .hero p{
+
+        font-size:18px;
+
+    }
+
+    .about-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .statistics-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .experiments-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .section-header h2{
+
+        font-size:32px;
+
+    }
+
+}
+@media (max-width:480px){
+
+    .container{
+
+        width:94%;
+
+    }
+
+    .hero h1{
+
+        font-size:30px;
+
+    }
+
+    .hero-buttons{
+
+        flex-direction:column;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+    .call-to-action h2{
+
+        font-size:30px;
+
+    }
+
+}
+@media(max-width:900px){
+
+.about-project .container{
+
+grid-template-columns:1fr;
+
+text-align:center;
+
+}
+
+.about-project ul{
+
+text-align:right;
+
+}
+
+.contact-grid{
+
+grid-template-columns:1fr;
+
+}
+
+}
+@media(max-width:992px){
+
+.experiment-layout{
+
+grid-template-columns:1fr;
+
+}
+
+.experiment-sidebar{
+
+position:static;
+
+}
+
+.experiment-footer{
+
+flex-direction:column;
+
+}
+
+}
+@media(max-width:768px){
+
+.steps-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.experiment-details{
+
+grid-template-columns:1fr;
+
+}
+
+.meta-item{
+
+width:100%;
+
+}
+
+}
